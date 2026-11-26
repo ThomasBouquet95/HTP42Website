@@ -71,18 +71,18 @@ export const expertiseAreas: ExpertiseArea[] = [
         ],
       },
       {
-        slug: "genai-operations",
+        slug: "data-and-ai-platform-architecture",
         name: "Data and AI Platform Architecture",
         summary:
-          "Tightly scoped proofs of concept that produce an evidence based go or no go.",
+          "The architecture beneath the use cases: how data lands, where it is modelled, and how analytics, models and agents are served from it.",
         detail:
-          "Everyone can demo GenAI. Few know whether it beats current tooling on accuracy or review burden. Our experts run instrumented proofs against live cases and hand back the numbers, including the case for stopping.",
+          "A data strategy is only as good as the stack underneath it. Our experts design the layers that carry data from source to use case, with the catalogue, lineage and access controls that make an answer explainable, and the operating practice that keeps models and agents running once they are live.",
         deliverables: [
-          "Working proof of concept against live business cases",
-          "Benchmark of GenAI against existing tooling",
-          "SME quality evaluation and effort to finalise scoring",
-          "Go or no go recommendation with process gap analysis",
-          "Phase two scope and toolchain assessment",
+          "Target architecture for the data and AI stack, source to use case",
+          "Data modelling, catalogue and lineage design",
+          "Serving layer for analytics, models and agents",
+          "Access, data quality and cost controls",
+          "Model and agent operations: deployment, monitoring and retraining",
         ],
       },
     ],
@@ -132,7 +132,7 @@ export const expertiseAreas: ExpertiseArea[] = [
         summary:
           "Strategy, architecture, deployment and governance for OSB, aligned to CDISC and DDF under the COSA framework.",
         detail:
-          "One of the most experienced OpenStudyBuilder teams in the industry, having delivered our largest OSB deployment as prime technical subcontractor to a global pharma. Deployment, architecture, security, integration and USDM study definition.",
+          "One of the most experienced OpenStudyBuilder teams in the industry, having delivered our largest OSB deployment as prime technical subcontractor to a clinical technology provider and its global pharma sponsor. Deployment, architecture, security, integration and USDM study definition.",
         deliverables: [
           "OSB deployment strategy and technical architecture",
           "Dev, test and production deployment with MDR and CT configuration",

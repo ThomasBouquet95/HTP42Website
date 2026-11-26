@@ -39,9 +39,9 @@ export const caseStudies: CaseStudy[] = [
     duration: "26 weeks",
     team: "8 specialists",
     areas: ["Clinical Data & Standards", "Technology Strategy & Architecture"],
-    tags: ["OpenStudyBuilder", "CDISC", "AWS", "SDTM and ADaM", "Go live"],
+    tags: ["OpenStudyBuilder", "CDISC", "AWS", "SDTM and ADaM", "Go live readiness"],
     headline:
-      "The largest single OpenStudyBuilder deployment in HTP42's history, delivered end to end as prime technical subcontractor.",
+      "The largest single OpenStudyBuilder deployment in HTP42's history, delivered as prime technical subcontractor.",
     readMore: {
       label: "Explore OpenStudyBuilder",
       note: "What OpenStudyBuilder is, what you can try in the sandbox, and how a deployment like this one runs.",
