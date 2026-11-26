@@ -61,7 +61,7 @@ export const offerings: Offering[] = [
       {
         label: "Technology solutions, built in",
         detail:
-          "Where technology is part of the answer, we bring in trusted technology partners who can provide and implement the required solution as part of the engagement.",
+          "Where technology is part of the answer, we bring in trusted technology partners on demand, who can provide and implement the required solution as part of the engagement.",
         partners: ["eClinical Solutions"],
       },
     ],
