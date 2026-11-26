@@ -43,7 +43,7 @@ export const expertiseAreas: ExpertiseArea[] = [
       },
       {
         slug: "responsible-ai-governance",
-        name: "Responsible AI & EU AI Act",
+        name: "Data and AI Governance, Responsible AI & EU AI Act",
         summary:
           "AI governance you can show a customer, an auditor or a regulator.",
         detail:
@@ -72,7 +72,7 @@ export const expertiseAreas: ExpertiseArea[] = [
       },
       {
         slug: "genai-operations",
-        name: "GenAI & Operations Automation",
+        name: "Data and AI Platform Architecture",
         summary:
           "Tightly scoped proofs of concept that produce an evidence based go or no go.",
         detail:
@@ -113,7 +113,7 @@ export const expertiseAreas: ExpertiseArea[] = [
       },
       {
         slug: "clinical-metadata-management",
-        name: "Clinical Metadata Management",
+        name: "Clinical Standard, Clinical Metadata Management",
         summary:
           "Metadata repositories, controlled terminology and the semantic backbone that makes study data traceable.",
         detail:
@@ -128,7 +128,7 @@ export const expertiseAreas: ExpertiseArea[] = [
       },
       {
         slug: "openstudybuilder",
-        name: "OpenStudyBuilder & DDF",
+        name: "OpenStudyBuilder & Digital Data Flow (DDF)",
         summary:
           "Strategy, architecture, deployment and governance for OSB, aligned to CDISC and DDF under the COSA framework.",
         detail:

@@ -77,7 +77,7 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     impact:
-      "The sponsor went live on a production OpenStudyBuilder estate with validated CDISC transformation workflows and an internal team capable of running it. The largest single OSB engagement HTP42 has delivered, and a reference implementation for the wider industry.",
+      "HTP42 delivered a deployed OpenStudyBuilder foundation on AWS, integrated with the platform provider's environment. The sponsor also received a clear roadmap of the capabilities needed for adoption. Together they give the provider a repeatable path to bring OSB to future sponsors.",
     metrics: [
       { value: "7", label: "Delivery sprints" },
       { value: "3", label: "AWS environments to production" },
