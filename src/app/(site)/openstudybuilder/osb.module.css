@@ -322,6 +322,48 @@
   border-top: 1px solid var(--osb-line);
 }
 
+.closingIn {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(1.75rem, 5vw, 3.5rem);
+  align-items: center;
+}
+
+.lead {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0;
+}
+
+/* The portrait is cut out on the studio backdrop the partner photographs
+   use, so on this dark page it reads as a lit disc rather than a hole. */
+.leadPhoto {
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 999px;
+  object-fit: cover;
+  object-position: top center;
+  flex-shrink: 0;
+}
+
+.leadName {
+  display: block;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+
+.leadRole {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.95rem;
+  color: var(--osb-muted);
+}
+
+@media (max-width: 760px) {
+  .closingIn { grid-template-columns: 1fr; }
+}
+
 /* Responsive */
 @media (max-width: 960px) {
   .hero, .split { grid-template-columns: 1fr; }

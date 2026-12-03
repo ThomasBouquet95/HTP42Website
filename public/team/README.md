@@ -13,6 +13,11 @@ from `photo` in `src/content/network.ts`.
 | Linda Dib | `linda-dib.jpg` |
 | Rachel Ougier Simonin | `rachel-ougier-simonin.jpg` |
 
+One portrait here is not a partner card. `marius-conjeaud-muller.jpg` is the
+OpenStudyBuilder lead, shown beside the invitation at the foot of
+`/openstudybuilder`, and is referenced from that page rather than from
+`network.ts`.
+
 - Square, 800 x 800 or larger. The cards crop to a square and anchor to the
   top of the frame, so leave a little headroom above the head and keep the
   eyes in the upper third.

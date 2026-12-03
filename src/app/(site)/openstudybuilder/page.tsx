@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import styles from "./osb.module.css";
 
@@ -314,14 +315,34 @@ export default function OpenStudyBuilderPage() {
 
       {/* Closing */}
       <section className={styles.closing} aria-labelledby="closing-title">
-        <h2 id="closing-title" className={styles.h2}>See your study design in OpenStudyBuilder.</h2>
-        <div className={styles.actions}>
-          <Link href={LINKS.sandboxRequest} className={styles.primary}>
-            Request Sandbox access
-          </Link>
-          <Link href={LINKS.talkToExpert} className={styles.secondary}>
-            Talk to an OSB expert
-          </Link>
+        <div className={styles.closingIn}>
+          <div>
+            <h2 id="closing-title" className={styles.h2}>See your study design in OpenStudyBuilder.</h2>
+            <div className={styles.actions}>
+              <Link href={LINKS.sandboxRequest} className={styles.primary}>
+                Request Sandbox access
+              </Link>
+              <Link href={LINKS.talkToExpert} className={styles.secondary}>
+                Talk to an OSB expert
+              </Link>
+            </div>
+          </div>
+
+          {/* The expert the invitation above refers to, so that talking to one
+              is a person rather than a form. */}
+          <figure className={styles.lead}>
+            <Image
+              src="/team/marius-conjeaud-muller.jpg"
+              alt=""
+              width={160}
+              height={160}
+              className={styles.leadPhoto}
+            />
+            <figcaption>
+              <span className={styles.leadName}>Marius Conjeaud-Muller</span>
+              <span className={styles.leadRole}>OpenStudyBuilder Lead</span>
+            </figcaption>
+          </figure>
         </div>
       </section>
     </div>
