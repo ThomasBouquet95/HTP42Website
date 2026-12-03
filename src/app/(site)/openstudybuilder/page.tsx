@@ -134,11 +134,32 @@ export default function OpenStudyBuilderPage() {
     <div className={styles.page}>
       {/* Hero: the Sandbox is the primary action */}
       <section className={styles.hero} aria-labelledby="osb-title">
-        <div className={styles.heroText}>
+        <div className={styles.heroHead}>
           <p className={styles.kicker}>Clinical Data & Standards</p>
           <h1 id="osb-title" className={styles.title}>
             OpenStudyBuilder, from first login to production.
           </h1>
+        </div>
+
+        {/* Beside the headline on a wide screen, directly under it on a narrow
+            one. This is a page about something HTP42 runs, so it says who runs
+            it before it says anything else, at every width. */}
+        <figure className={styles.lead2}>
+          <Image
+            src="/team/marius-conjeaud-muller.jpg"
+            alt=""
+            width={224}
+            height={224}
+            priority
+            className={styles.leadPhoto}
+          />
+          <figcaption>
+            <span className={styles.leadName}>Marius Conjeaud-Muller</span>
+            <span className={styles.leadRole}>OpenStudyBuilder Lead</span>
+          </figcaption>
+        </figure>
+
+        <div className={styles.heroBody}>
           <p className={styles.lead}>
             OpenStudyBuilder is the open-source clinical metadata repository and
             study builder started by Novo Nordisk. HTP42 operates the public
@@ -315,34 +336,14 @@ export default function OpenStudyBuilderPage() {
 
       {/* Closing */}
       <section className={styles.closing} aria-labelledby="closing-title">
-        <div className={styles.closingIn}>
-          <div>
-            <h2 id="closing-title" className={styles.h2}>See your study design in OpenStudyBuilder.</h2>
-            <div className={styles.actions}>
-              <Link href={LINKS.sandboxRequest} className={styles.primary}>
-                Request Sandbox access
-              </Link>
-              <Link href={LINKS.talkToExpert} className={styles.secondary}>
-                Talk to an OSB expert
-              </Link>
-            </div>
-          </div>
-
-          {/* The expert the invitation above refers to, so that talking to one
-              is a person rather than a form. */}
-          <figure className={styles.lead}>
-            <Image
-              src="/team/marius-conjeaud-muller.jpg"
-              alt=""
-              width={160}
-              height={160}
-              className={styles.leadPhoto}
-            />
-            <figcaption>
-              <span className={styles.leadName}>Marius Conjeaud-Muller</span>
-              <span className={styles.leadRole}>OpenStudyBuilder Lead</span>
-            </figcaption>
-          </figure>
+        <h2 id="closing-title" className={styles.h2}>See your study design in OpenStudyBuilder.</h2>
+        <div className={styles.actions}>
+          <Link href={LINKS.sandboxRequest} className={styles.primary}>
+            Request Sandbox access
+          </Link>
+          <Link href={LINKS.talkToExpert} className={styles.secondary}>
+            Talk to an OSB expert
+          </Link>
         </div>
       </section>
     </div>
