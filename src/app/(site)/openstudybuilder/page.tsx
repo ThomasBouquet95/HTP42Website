@@ -29,6 +29,9 @@ const LINKS = {
   sandbox: "https://sandbox.openstudybuilder.com/",
   // The CDISC Maturity Navigator, served from public/ at its own address.
   maturity: "/maturity",
+  // ProtoReady, which reports a protocol's gaps against the ICH M11 template.
+  // Someone else's tool, so it opens in its own tab.
+  protoReady: "https://protoready.namatech.eu",
   github: "https://github.com/NovoNordisk-OpenSource/openstudybuilder-solution",
   project: "https://openstudybuilder.com",
   // TODO: still a single issue rather than a newsletter landing page. The OSB
@@ -178,9 +181,20 @@ export default function OpenStudyBuilderPage() {
             >
               Go to OSB Sandbox
             </a>
+            {/* The two self serve checks, side by side and in the accent,
+                because they are the actions you can take without asking
+                anyone. The rest of the row is a mailbox or a conversation. */}
             <Link href={LINKS.maturity} className={styles.accent}>
               Maturity Assessment of your clinical standard
             </Link>
+            <a
+              href={LINKS.protoReady}
+              className={styles.accent}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Is your protocol ready for ICH M11?
+            </a>
             <Link href={LINKS.talkToExpert} className={styles.secondary}>
               Talk to an OSB expert
             </Link>
