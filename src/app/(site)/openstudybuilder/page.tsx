@@ -148,18 +148,26 @@ export default function OpenStudyBuilderPage() {
             one. This is a page about something HTP42 runs, so it says who runs
             it before it says anything else, at every width. */}
         <figure className={styles.lead2}>
-          <Image
-            src="/team/marius-conjeaud-muller.jpg"
-            alt=""
-            width={224}
-            height={224}
-            priority
-            className={styles.leadPhoto}
-          />
-          <figcaption>
-            <span className={styles.leadName}>Marius Conjeaud-Muller</span>
-            <span className={styles.leadRole}>OpenStudyBuilder Lead</span>
-          </figcaption>
+          <div className={styles.leadWho}>
+            <Image
+              src="/team/marius-conjeaud-muller.jpg"
+              alt=""
+              width={224}
+              height={224}
+              priority
+              className={styles.leadPhoto}
+            />
+            <figcaption>
+              <span className={styles.leadName}>Marius Conjeaud</span>
+              <span className={styles.leadRole}>OSB Technical Lead</span>
+            </figcaption>
+          </div>
+          <p className={styles.leadBio}>
+            Marius Conjeaud is HTP42&apos;s OpenStudyBuilder technical lead. He
+            brings deep expertise in OSB architecture, its graph data model and
+            CDISC standards, and has led OSB deployments and integrations on
+            cloud platforms for global pharmaceutical sponsors.
+          </p>
         </figure>
 
         <div className={styles.heroBody}>
