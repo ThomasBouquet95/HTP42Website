@@ -76,6 +76,27 @@ export const copy = {
       title: "Engagement examples. *Problem, intervention,* consequence.",
       lead: "We do not name clients, but each of these is written the way we would present it internally, including what was hard.",
     },
+    /**
+     * The event HTP42 is hosting. Everything here is editable text; the date
+     * is written out rather than computed, because there is one of these and
+     * a date library for it would be a library for one string.
+     */
+    event: {
+      eyebrow: "Event",
+      title: "The Human Signal, *Èze, March 2027*.",
+      lead:
+        "Twenty senior life sciences leaders, four days above the Mediterranean. Riviera hikes, shared work, and the conversations that do not happen on a call.",
+      facts: [
+        "18 to 21 March 2027",
+        "Èze, French Riviera",
+        "20 places, invitation only",
+      ],
+      cta: "See the event",
+      href: "https://www.htp42.rekonnekt.co/",
+      imageAlt:
+        "The village of Èze above the Mediterranean, looking out over Saint Jean Cap Ferrat",
+    },
+
     perspectives: {
       eyebrow: "Perspectives",
       title: "What we see, *from the front line*.",

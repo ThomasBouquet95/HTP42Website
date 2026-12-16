@@ -34,6 +34,8 @@ export function Button({
   withArrow = false,
   className = "",
   type,
+  target,
+  rel,
   ...rest
 }: {
   href?: string;
@@ -43,6 +45,9 @@ export function Button({
   withArrow?: boolean;
   className?: string;
   type?: "button" | "submit";
+  /** Set both to send a link off the site; a plain href stays in this tab. */
+  target?: string;
+  rel?: string;
 } & React.ButtonHTMLAttributes<HTMLButtonElement>) {
   const cls = `${base} ${sizes[size]} ${variants[variant]} ${className}`;
   const body = (
@@ -60,7 +65,7 @@ export function Button({
 
   if (href) {
     return (
-      <Link href={href} className={cls}>
+      <Link href={href} className={cls} target={target} rel={rel}>
         {body}
       </Link>
     );

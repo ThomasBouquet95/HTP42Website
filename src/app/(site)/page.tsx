@@ -6,6 +6,7 @@ import { ProofPoints } from "@/components/sections/ProofPoints";
 import { TheNetwork } from "@/components/sections/TheNetwork";
 import { ClientImpact } from "@/components/sections/ClientImpact";
 import { PerspectivesTeaser } from "@/components/sections/PerspectivesTeaser";
+import { EventTeaser } from "@/components/sections/EventTeaser";
 import { CtaBand } from "@/components/CtaBand";
 
 /**
@@ -28,6 +29,7 @@ export default function HomePage() {
       <TheNetwork />
       <ClientImpact />
       <PerspectivesTeaser />
+      <EventTeaser />
       <CtaBand />
     </>
   );
