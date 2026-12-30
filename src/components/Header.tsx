@@ -99,7 +99,7 @@ export function Header() {
 
             <nav
               aria-label="Primary"
-              className="hidden items-center gap-5 lg:flex xl:gap-8"
+              className="hidden items-center gap-4 lg:flex xl:gap-8"
             >
               {nav.map((item) => {
                 // A page is current when you are on it, a section once you

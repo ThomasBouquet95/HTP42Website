@@ -104,7 +104,15 @@
 .primarySmall:hover { background: var(--color-azure); color: #ffffff; }
 
 .primary { padding: 0.9rem 1.5rem; }
-.primarySmall { padding: 0.65rem 1.1rem; font-size: 0.95rem; margin-top: auto; align-self: flex-start; }
+/* Fills the card, so the label sits centred on one line at every width. */
+.primarySmall {
+  padding: 0.75rem;
+  margin-top: auto;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+}
 
 .secondary {
   display: inline-block;
@@ -277,14 +285,15 @@
   background: var(--osb-surface);
   border: 1px solid var(--osb-accent);
   border-radius: 14px;
-  padding-left: 1.5rem;
-  margin-right: 1.5rem;
+  /* Starts above the row, so its number has room inside the card and still
+     sits on the line with the other three. */
+  margin: -1.25rem 1.5rem 0 0;
+  padding: 5rem 1.5rem 1.5rem;
 }
 
 .stepCommunity .marker {
   left: 1.5rem;
-  top: -1px;
-  transform: translateY(0);
+  top: calc(1.25rem - 1px);
   background: var(--osb-accent);
   border-color: var(--osb-accent);
   color: var(--osb-accent-ink);
@@ -292,12 +301,15 @@
 
 .stage { color: var(--osb-accent); margin: 0 0 0.35rem; font-weight: 600; }
 
+/* The base reset strips list markers; these are lists, so they come back. */
 .points {
+  list-style: disc;
   margin: 0 0 1.5rem;
   padding-left: 1.1rem;
   line-height: 1.55;
 }
 
+.points li::marker { color: var(--osb-accent); }
 .points li + li { margin-top: 0.4rem; }
 
 .textLink {
@@ -446,6 +458,10 @@
 /* Responsive */
 @media (max-width: 960px) {
   .split { grid-template-columns: 1fr; }
+}
+
+/* Four across only once each card can hold its button on one line. */
+@media (max-width: 1180px) {
   .path { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2rem; }
   .path::before { display: none; }
 }
@@ -453,6 +469,6 @@
 @media (max-width: 600px) {
   .path { grid-template-columns: 1fr; }
   .step { padding-right: 0; }
-  .stepCommunity { margin-right: 0; }
+  .stepCommunity { margin-right: 0; padding-right: 1.5rem; }
   .facts div { grid-template-columns: 6.5rem 1fr; }
 }

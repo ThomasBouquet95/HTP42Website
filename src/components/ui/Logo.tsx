@@ -22,9 +22,8 @@ export function Mark({ className = "h-5 w-auto" }: { className?: string }) {
 }
 
 /**
- * Horizontal lockup for the header and inline use. The brand's primary lockup
- * stacks the mark above the wordmark; at header height that would cost too
- * much vertical room, so the mark sits alongside instead.
+ * Horizontal lockup for the header: the mark and the short name. The full name
+ * is in the footer lockup.
  */
 export function Logo({
   onDark = false,
@@ -36,25 +35,16 @@ export function Logo({
   return (
     <Link
       href="/"
-      aria-label="HealthTech Partners 42, home"
+      aria-label="HTP42, home"
       className={`group inline-flex items-center gap-2.5 ${className}`}
     >
       <Mark className="h-[1.15rem] w-auto text-azure transition-opacity duration-500 group-hover:opacity-80" />
-      <span className="flex flex-col leading-none">
-        <span
-          className={`font-brand text-base font-medium tracking-[-0.012em] ${
-            onDark ? "text-white" : "text-ink"
-          }`}
-        >
-          HealthTech
-        </span>
-        <span
-          className={`font-brand mt-[0.15rem] text-eyebrow font-normal tracking-[0.015em] ${
-            onDark ? "text-white/60" : "text-ink-400"
-          }`}
-        >
-          Partners 42
-        </span>
+      <span
+        className={`font-brand text-lg leading-none font-medium tracking-[-0.005em] ${
+          onDark ? "text-white" : "text-ink"
+        }`}
+      >
+        HTP42
       </span>
     </Link>
   );
