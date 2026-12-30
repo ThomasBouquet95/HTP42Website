@@ -22,6 +22,8 @@ export const copy = {
     startConversation: "Start a conversation",
     seeClientImpact: "See client impact",
     exploreOsb: "Explore OpenStudyBuilder",
+    /** The same button on a phone, where two sit side by side. */
+    exploreOsbShort: "OpenStudyBuilder",
     scrollCue: "Scroll",
     exploreArea: "Explore this area",
     expertiseAtWork: "See this expertise at work",

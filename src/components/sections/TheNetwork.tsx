@@ -25,23 +25,23 @@ export function TheNetwork() {
         />
 
         {/* The partners */}
-        <div className="mt-10 md:mt-14">
+        <div className="mt-8 md:mt-14">
           <h3 className="sr-only">{copy.home.network.partnersHeading}</h3>
-          <Stagger className="grid grid-cols-1 gap-x-8 gap-y-8 max-sm:gap-y-0 sm:grid-cols-2 lg:grid-cols-5 lg:grid-rows-[auto_auto_auto_auto] lg:gap-x-6 lg:gap-y-0 xl:gap-x-8">
+          <Stagger className="swipe gap-x-8 gap-y-8 [--swipe:64%] sm:grid sm:grid-cols-2 lg:grid-cols-5 lg:grid-rows-[auto_auto_auto_auto] lg:gap-x-6 lg:gap-y-0 xl:gap-x-8">
             {leadership.map((person) => (
               <StaggerItem
                 key={person.name}
                 as="article"
-                className="group grid content-start max-sm:grid-cols-[5.5rem_1fr] max-sm:items-start max-sm:gap-x-5 max-sm:border-t max-sm:border-ink/10 max-sm:py-5 max-sm:first:border-t-0 max-sm:first:pt-0 lg:row-span-4 lg:grid-rows-subgrid"
+                className="group grid content-start lg:row-span-4 lg:grid-rows-subgrid"
               >
-                <div className="max-sm:row-span-3">
+                <div>
                   <PartnerPortrait
                     name={person.name}
                     photo={person.photo}
-                    sizes="(min-width: 1024px) 18vw, (min-width: 640px) 44vw, 5.5rem"
+                    sizes="(min-width: 1024px) 18vw, (min-width: 640px) 44vw, 64vw"
                   />
                 </div>
-                <h4 className="mt-5 text-lg font-semibold tracking-[-0.024em] text-ink transition-colors duration-500 group-hover:text-brand max-sm:mt-0">
+                <h4 className="mt-5 text-lg font-semibold tracking-[-0.024em] text-ink transition-colors duration-500 group-hover:text-brand">
                   {person.name}
                 </h4>
                 <p className="mt-1 text-xs font-medium tracking-[-0.006em] text-brand">
@@ -56,9 +56,9 @@ export function TheNetwork() {
         </div>
 
         {/* Why the model works, from three sides */}
-        <div className="mt-20 md:mt-28">
+        <div className="mt-16 md:mt-28">
           <Reveal className="grid items-center gap-x-12 gap-y-3 lg:grid-cols-12">
-            <h3 className="text-2xl font-semibold tracking-[-0.026em] text-ink md:text-3xl lg:col-span-5">
+            <h3 className="text-2xl leading-[1.12] font-semibold tracking-[-0.026em] text-ink md:text-3xl lg:col-span-5">
               {copy.home.network.threeSidesHeading}
             </h3>
             <p className="text-base leading-normal text-ink-400 lg:col-span-7">

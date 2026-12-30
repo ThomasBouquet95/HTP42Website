@@ -37,7 +37,7 @@ export function Offerings() {
           lead={copy.home.offerings.lead}
         />
 
-        <Reveal className="mt-10 md:mt-14">
+        <Reveal className="mt-8 md:mt-14">
           <div className="stage rounded-3xl px-3 pt-8 pb-3 sm:px-6 sm:pb-6 md:pt-14">
             <div
               role="tablist"
@@ -117,7 +117,7 @@ export function Offerings() {
                 <div
                   key={offering.slug}
                   {...panel(i)}
-                  className={`grid grid-rows-[auto_1fr] gap-6 rounded-2xl bg-white p-4 transition-opacity duration-500 [grid-area:1/1] sm:p-8 ${
+                  className={`grid grid-rows-[auto_1fr] gap-6 rounded-2xl bg-white p-4 transition-opacity duration-500 [grid-area:1/1] sm:p-8 max-sm:gap-4 max-sm:px-5 max-sm:pt-5 max-sm:pb-3 ${
                     active === i
                       ? "opacity-100"
                       : "invisible opacity-0 max-lg:hidden"
@@ -128,14 +128,16 @@ export function Offerings() {
                     {offering.body}
                   </p>
 
-                  <dl className="grid gap-3 lg:grid-cols-3 lg:gap-4">
+                  <dl className="grid sm:gap-3 lg:grid-cols-3 lg:gap-4">
                     {offering.points.map((point) => (
                       <div
                         key={point.label}
-                        className={`rounded-2xl p-5 sm:p-6 ${
+                        className={`sm:rounded-2xl sm:p-6 ${
                           /* The one point about companies other than HTP42 is
                              the one drawn in navy. */
-                          point.partners ? "bg-ink-900" : "bg-paper-2"
+                          point.partners
+                            ? "mt-1 rounded-2xl bg-ink-900 p-5"
+                            : "border-t border-line py-4 sm:border-0 sm:bg-paper-2"
                         }`}
                       >
                         <dt

@@ -13,7 +13,7 @@ import { copy } from "@/content/copy";
 export function ClientStrip() {
   const run = (duplicate: boolean) => (
     <ul
-      className={`flex shrink-0 items-center gap-x-12 pr-12 md:gap-x-18 md:pr-18 motion-reduce:shrink motion-reduce:flex-wrap motion-reduce:gap-y-3 ${
+      className={`flex shrink-0 items-center gap-x-10 pr-10 md:gap-x-18 md:pr-18 motion-reduce:shrink motion-reduce:flex-wrap motion-reduce:gap-y-3 ${
         duplicate ? "motion-reduce:hidden" : ""
       }`}
       aria-hidden={duplicate || undefined}
@@ -42,7 +42,7 @@ export function ClientStrip() {
       <h2 className="text-sm text-white/55">
         {copy.home.positioning.clientsHeading}
       </h2>
-      <div className="marquee mt-5 overflow-hidden">
+      <div className="marquee mt-4 overflow-hidden max-sm:-mx-5 sm:mt-5">
         <div className="marquee-track">
           {run(false)}
           {run(true)}

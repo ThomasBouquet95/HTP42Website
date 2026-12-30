@@ -76,7 +76,7 @@
    * that then need the lead parked somewhere else. Everything comes down a
    * step. The hero keeps the most, because it is the one true statement on
    * the site; section heads lose the most, because there are eight of them. */
-  --text-display-sm: clamp(1.65rem, 1.15rem + 1.7vw, 2.35rem);
+  --text-display-sm: clamp(1.8rem, 1.15rem + 1.7vw, 2.35rem);
   --text-display: clamp(2rem, 1.35rem + 2.1vw, 3.1rem);
   --text-display-lg: clamp(2.4rem, 1.2rem + 4vw, 4.1rem);
   --text-display-xl: clamp(2.7rem, 1.1rem + 5vw, 4.6rem);
@@ -115,6 +115,12 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
+  }
+
+  /* The public pages open and close on ink, so the space a phone shows above
+     and below them is ink too, not a white strip. */
+  body:has(> #main) {
+    background-color: var(--color-ink);
   }
 
   ::selection {
@@ -439,6 +445,31 @@
  */
 .diagram :is(path, circle, rect, line, polyline, polygon, ellipse) {
   vector-effect: non-scaling-stroke;
+}
+
+/* A row of cards that swipes on a phone and is whatever its own classes say
+   from sm up. It runs to both edges of the screen, stops with each card on the
+   page margin, and leaves the next one showing so it is clearly there. */
+@utility swipe {
+  @media (max-width: 639.98px) {
+    display: flex;
+    gap: 0.75rem;
+    margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
+    padding-bottom: 0.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1.25rem;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+    & > * {
+      flex: 0 0 var(--swipe, 82%);
+      scroll-snap-align: start;
+    }
+  }
 }
 
 /* Hide the scrollbar on swipeable tracks, where the snap points are the cue. */

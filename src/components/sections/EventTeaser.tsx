@@ -59,7 +59,7 @@ export function EventTeaser() {
           </Reveal>
 
           <div className="max-lg:order-first">
-            <div className="relative h-full min-h-56 sm:min-h-72">
+            <div className="relative h-full min-h-52 sm:min-h-72">
               <Image
                 src="/events/the-human-signal-eze.jpg"
                 alt={event.imageAlt}

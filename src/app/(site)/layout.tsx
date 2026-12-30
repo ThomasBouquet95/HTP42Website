@@ -16,7 +16,7 @@ export default function SiteLayout({
   return (
     <>
       <Header />
-      <main id="main">{children}</main>
+      <main id="main" className="bg-paper">{children}</main>
       <Footer />
       <BackToTop />
     </>

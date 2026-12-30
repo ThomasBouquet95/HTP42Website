@@ -177,11 +177,11 @@ const WIDE = build({
  * No outer degree: at this size it would be a smudge.
  */
 const NARROW = build({
-  w: 360,
-  h: 232,
-  cx: 180,
-  cy: 114,
-  scale: 1.5,
+  w: 384,
+  h: 200,
+  cx: 192,
+  cy: 101,
+  scale: 1.45,
   r: 19,
   guard: 22,
   dust: 14,

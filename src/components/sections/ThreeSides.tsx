@@ -39,7 +39,8 @@ export function ThreeSides() {
               active === i ? "text-white" : "text-ink-600 hover:text-brand"
             }`}
           >
-            For {audience.who}
+            <span className="max-sm:hidden">For </span>
+            {audience.who}
           </button>
         ))}
       </div>
@@ -60,7 +61,7 @@ export function ThreeSides() {
               height={1200}
               quality={92}
               sizes="(min-width: 1024px) 400px, 240px"
-              className={`mx-auto my-5 w-40 transition-transform duration-700 [transition-timing-function:var(--ease-out-expo)] lg:w-64 ${
+              className={`mx-auto my-3 w-32 sm:my-5 sm:w-40 transition-transform duration-700 [transition-timing-function:var(--ease-out-expo)] lg:w-64 ${
                 active === i ? "scale-100" : "scale-90"
               }`}
             />
@@ -76,11 +77,11 @@ export function ThreeSides() {
               <h5 className="mt-8 text-sm font-semibold text-brand">
                 What changes
               </h5>
-              <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+              <ul className="mt-3 grid sm:mt-4 sm:grid-cols-2 sm:gap-3">
                 {audience.gains.map((gain) => (
                   <li
                     key={gain}
-                    className="flex gap-3 rounded-xl bg-paper-2 p-4 text-sm sm:p-5 leading-snug font-medium text-ink"
+                    className="flex gap-3 border-t border-line py-3.5 text-sm sm:rounded-xl sm:border-0 sm:bg-paper-2 sm:p-5 leading-snug font-medium text-ink"
                   >
                     <span
                       className="grid size-5 shrink-0 place-items-center rounded-full bg-brand text-white"

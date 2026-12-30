@@ -34,7 +34,7 @@ export function HomeHero() {
   return (
     <section
       ref={sectionRef}
-      className="grain relative flex min-h-[clamp(36rem,94svh,56rem)] flex-col justify-end overflow-hidden bg-ink pt-28 pb-0 md:pt-32"
+      className="grain relative flex min-h-[clamp(36rem,94svh,56rem)] flex-col justify-end overflow-hidden bg-ink pt-18 pb-0 max-lg:min-h-0 sm:pt-28 md:pt-32"
     >
       {/* Ambient field: two fixed washes of light and the faint twelve column
           grid the page is built on. Nothing in here reacts to the cursor. */}
@@ -44,7 +44,7 @@ export function HomeHero() {
       >
         <div className="absolute inset-0 bg-[radial-gradient(115%_75%_at_78%_0%,rgba(46,127,219,0.26),transparent_58%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(85%_55%_at_-8%_100%,rgba(20,80,200,0.16),transparent_55%)]" />
-        <div className="absolute inset-0 bg-[repeating-linear-gradient(to_right,rgba(255,255,255,0.035)_0_1px,transparent_1px_8.3333%)]" />
+        <div className="absolute inset-0 max-sm:hidden bg-[repeating-linear-gradient(to_right,rgba(255,255,255,0.035)_0_1px,transparent_1px_8.3333%)]" />
       </div>
 
       {/* The mark, with the network joining it. One fluid width from lg up
@@ -70,11 +70,10 @@ export function HomeHero() {
       <div className="shell relative w-full">
         <div className="max-w-4xl">
           {/* Below lg the network leads the page instead of sitting behind the
-              headline as a watermark. It is the phone layout, not this one
-              scaled down: a smaller mark with five people round it at a size
-              where the figure inside each one can actually be read. */}
+              headline as a watermark. A shallow band, centred: it introduces
+              the headline and leaves the first screen to it. */}
           <motion.div
-            className="mb-9 w-full max-w-[19rem] sm:max-w-[23rem] lg:hidden"
+            className="mx-auto mb-2 w-full max-w-[19.5rem] sm:mx-0 sm:mb-9 sm:max-w-[25rem] lg:hidden"
             initial={reduced ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1, ease: EASE }}
@@ -91,13 +90,16 @@ export function HomeHero() {
             initial={reduced ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.08, ease: EASE }}
-            className="mb-6"
+            className="mb-4 sm:mb-6"
           >
             <a
               href="#event"
-              className="group inline-flex max-w-full items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] py-1.5 pr-3 pl-1.5 text-sm text-white/75 backdrop-blur-sm transition-colors duration-500 hover:border-white/35 hover:bg-white/10 hover:text-white"
+              className="group inline-flex max-w-full items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] py-1.5 pr-3 pl-1.5 text-sm max-sm:pl-3.5 max-sm:text-xs text-white/75 backdrop-blur-sm transition-colors duration-500 hover:border-white/35 hover:bg-white/10 hover:text-white"
             >
-              <span className="eyebrow shrink-0 rounded-full bg-azure px-2.5 py-1.5 text-ink">
+              {/* On a phone the label would push the event's own name out of
+                  the pill, so there it is a dot. */}
+              <span className="size-2 shrink-0 rounded-full bg-azure sm:hidden" aria-hidden="true" />
+              <span className="eyebrow shrink-0 rounded-full bg-azure px-2.5 py-1.5 text-ink max-sm:sr-only">
                 {copy.home.event.pillLabel}
               </span>
               <span className="truncate">{copy.home.event.pillText}</span>
@@ -109,7 +111,7 @@ export function HomeHero() {
             </a>
           </motion.div>
 
-          <h1 className="text-display-lg leading-[1.03] text-white lg:text-display-xl">
+          <h1 className="text-display-lg leading-[1.03] text-white max-sm:text-[clamp(1.9rem,10.3vw,3.25rem)] lg:text-display-xl">
             <RevealLines
               delay={0.14}
               stagger={0.1}
@@ -120,7 +122,7 @@ export function HomeHero() {
           </h1>
 
           <motion.p
-            className="lead mt-7 max-w-xl text-white/60"
+            className="lead mt-4 max-w-xl text-white/65 max-sm:text-base max-sm:[text-wrap:wrap] sm:mt-7"
             initial={reduced ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.55, ease: EASE }}
@@ -129,7 +131,7 @@ export function HomeHero() {
           </motion.p>
 
           <motion.div
-            className="mt-9 flex flex-wrap items-center gap-3"
+            className="mt-6 flex flex-wrap items-center gap-3 max-sm:grid max-sm:grid-cols-2 max-sm:gap-2.5 sm:mt-9"
             initial={reduced ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.66, ease: EASE }}
@@ -139,16 +141,28 @@ export function HomeHero() {
               variant="light"
               size="lg"
               withArrow
+              className="max-sm:col-span-2"
             >
               {copy.ui.startConversation}
             </Button>
-            <Button href="#impact" variant="outline-dark" size="lg">
+            <Button
+              href="#impact"
+              variant="outline-dark"
+              size="lg"
+              className="max-sm:px-3"
+            >
               {copy.ui.seeClientImpact}
             </Button>
             {/* The one destination that is a page rather than a section. It
                 sits here because people arrive looking for it by name. */}
-            <Button href="/openstudybuilder" variant="outline-dark" size="lg">
-              {copy.ui.exploreOsb}
+            <Button
+              href="/openstudybuilder"
+              variant="outline-dark"
+              size="lg"
+              className="max-sm:px-3"
+            >
+              <span className="max-sm:hidden">{copy.ui.exploreOsb}</span>
+              <span className="sm:hidden">{copy.ui.exploreOsbShort}</span>
             </Button>
           </motion.div>
         </div>
@@ -156,7 +170,7 @@ export function HomeHero() {
 
       {/* Who already trusts the firm, on the first screen. */}
       <motion.div
-        className="shell relative mt-14 pb-10 md:mt-18 md:pb-12"
+        className="shell relative mt-9 pb-8 sm:mt-14 sm:pb-10 md:mt-18 md:pb-12"
         initial={reduced ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 0.85 }}

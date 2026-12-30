@@ -27,7 +27,7 @@ export function PerspectivesTeaser() {
           lead={copy.home.perspectives.lead}
         />
 
-        <Stagger className="mt-10 grid grid-cols-1 gap-4 md:mt-14 md:grid-cols-3 md:gap-4">
+        <Stagger className="swipe mt-8 gap-4 sm:mt-10 sm:grid sm:grid-cols-1 md:mt-14 md:grid-cols-3 md:gap-4">
           {featuredPerspectives.map((piece) => (
             <StaggerItem key={piece.slug}>
               <a
