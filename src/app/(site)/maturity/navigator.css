@@ -111,7 +111,7 @@
 }
 
 .nvKicker {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-eyebrow);
   font-weight: 500;
   letter-spacing: 0.16em;
@@ -193,12 +193,12 @@
 }
 .nvRailIn::-webkit-scrollbar { display: none; }
 
-/* Below xl the eight steps are wider than the row, so the right edge fades to
-   say so rather than cutting a word in half and hoping. */
-@media (max-width: 1279px) {
-  .nvRailIn {
-    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 2.5rem), transparent 100%);
-  }
+/* The eight steps are wider than the row at every width, so the right edge
+   fades to say so rather than cutting a word in half and hoping. It was once
+   only below xl, when the labels were smaller; at the site's reading sizes
+   the row overflows even on a wide screen. */
+.nvRailIn {
+  mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 2.5rem), transparent 100%);
 }
 
 .nv .navbtn {
@@ -228,7 +228,7 @@
 /* The script writes the step's number into the first span and its name into
    the second, so the number is styled as a figure and never hidden. */
 .nv .navbtn > span:first-child {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-eyebrow);
   font-variant-numeric: tabular-nums;
   color: var(--color-ink-200);
@@ -253,7 +253,7 @@
 @media (min-width: 1024px) { .nv .content { padding-inline: 3rem; } }
 
 .nv .eyebrow {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-eyebrow);
   font-weight: 500;
   letter-spacing: 0.16em;
@@ -444,7 +444,7 @@
 
 .nv .tag {
   display: inline-block;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-eyebrow);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -830,7 +830,7 @@
   background: var(--nv-surface);
   border: 1px solid var(--color-brand);
   color: var(--color-brand);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-xs);
   display: grid;
   place-items: center;

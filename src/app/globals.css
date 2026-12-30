@@ -28,11 +28,16 @@
 
 
   /* ---- Type ---------------------------------------------------------- */
-  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, -apple-system,
+  /* The serif leads. It sets every headline and card title, and its own
+     italic is the accent inside them, so a headline is one voice rather than
+     a sans sentence with a second typeface on the end. */
+  --font-serif: var(--font-source-serif), ui-serif, Georgia, "Times New Roman",
+    serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", sans-serif;
-  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular",
-    Menlo, monospace;
+  /* No webfont. Nothing on the site is set in mono any more; the token stays
+     because a stylesheet or two still reaches for a monospaced stack. */
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   /* The brand wordmark face, used only in the logo lockups. */
   --font-brand: var(--font-poppins), var(--font-inter-tight), ui-sans-serif,
     system-ui, sans-serif;
@@ -45,13 +50,13 @@
    * same visual role. The numeric steps deliberately override Tailwind's
    * defaults so that text-sm and text-lg mean the house sizes.
    */
-  --text-eyebrow: 0.6875rem; /* 11 — mono labels */
-  --text-xs: 0.8125rem; /* 13 — dense lists, meta */
-  --text-sm: 0.875rem; /* 14 — secondary copy */
-  --text-base: 1rem; /* 16 — reading size, interface text, labels */
-  --text-lg: 1.1875rem; /* 19 — card titles */
-  --text-xl: 1.375rem; /* 22 — sub headings */
-  --text-2xl: 1.75rem; /* 28 — large card titles */
+  --text-eyebrow: 0.75rem; /* 12 — labels */
+  --text-xs: 0.875rem; /* 14 — meta, captions */
+  --text-sm: 0.9375rem; /* 15 — context lines, secondary copy */
+  --text-base: 1.0625rem; /* 17 — reading size, and the service names */
+  --text-lg: 1.1875rem; /* 19 — section leads, standfirsts */
+  --text-xl: 1.5rem; /* 24 — sub headings */
+  --text-2xl: 1.75rem; /* 28 — card titles, serif */
   --text-3xl: 2rem; /* 32 — section sub heads */
 
   /* Fluid steps, for statements and figures */
@@ -106,13 +111,24 @@
     color: var(--color-paper);
   }
 
+  /* Headlines are the serif, at its own regular weight. The tracking and
+     leading that suited a tight grotesque are wrong for it: -0.028em closes
+     a serif up until it looks damaged, and 1.02 puts its descenders into the
+     line below. */
   h1,
-  h2,
+  h2 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.014em;
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+
   h3,
   h4 {
     font-weight: 500;
-    letter-spacing: -0.028em;
-    line-height: 1.02;
+    letter-spacing: -0.016em;
+    line-height: 1.16;
     text-wrap: balance;
   }
 
@@ -189,20 +205,20 @@
    ========================================================================== */
 
 @utility eyebrow {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-eyebrow);
   font-weight: 500;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   line-height: 1;
 }
 
-/* Editorial italic accent inside headlines */
+/* The italic of the headline's own family, not a second typeface. */
 @utility accent-italic {
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 400;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
 }
 
 @utility lead {

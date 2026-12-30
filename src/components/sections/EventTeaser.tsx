@@ -27,7 +27,7 @@ export function EventTeaser() {
           <Reveal>
             <p className="eyebrow text-ink-300">{event.eyebrow}</p>
 
-            <h2 className="mt-6 max-w-[16ch] text-display-sm leading-[1.04] tracking-[-0.03em] text-ink">
+            <h2 className="mt-6 max-w-[18ch] text-display-sm leading-[1.07] text-ink">
               <Accent text={event.title} />
             </h2>
 

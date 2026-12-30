@@ -140,7 +140,7 @@ export function HomeHero() {
             <LogoField compact className="h-auto w-full" taps={taps} />
           </motion.div>
 
-          <h1 className="text-display-lg leading-[0.98] text-white lg:text-display-xl">
+          <h1 className="text-display-lg leading-[1.03] text-white lg:text-display-xl">
             <RevealLines
               delay={0.14}
               stagger={0.1}

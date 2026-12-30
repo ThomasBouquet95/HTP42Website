@@ -12,7 +12,6 @@ export type ExpertiseArea = {
   name: string;
   promise: string;
   lead: string;
-  icon: "brain" | "database" | "blueprint" | "transform";
   services: Service[];
 };
 
@@ -24,7 +23,6 @@ export const expertiseAreas: ExpertiseArea[] = [
     promise:
       "Turn a fragmented data estate into a strategy your business actually asked for.",
     lead: "Most data programmes fail the same way: technology gets chosen before anyone agrees what the data is for. Our experts start from the use cases and work backwards.",
-    icon: "brain",
     services: [
       {
         slug: "data-and-ai-strategy",
@@ -94,7 +92,6 @@ export const expertiseAreas: ExpertiseArea[] = [
     promise:
       "Deep, unglamorous, standards level expertise. The kind that decides whether a submission goes smoothly.",
     lead: "Where HTP42 started, and where our bench is deepest. Our experts have led data functions at sponsors and CROs, chaired standards programmes, and built the tooling the industry runs on.",
-    icon: "database",
     services: [
       {
         slug: "clinical-data-management",
@@ -165,7 +162,6 @@ export const expertiseAreas: ExpertiseArea[] = [
     promise:
       "An honest read on your technology landscape, and a blueprint that survives contact with enterprise pharma.",
     lead: "Sponsor deciding what to replace, or vendor trying to earn credibility with large pharma: the question is the same. Does this architecture hold at enterprise scale, and what does it cost?",
-    icon: "blueprint",
     services: [
       {
         slug: "technology-assessment",
@@ -221,7 +217,6 @@ export const expertiseAreas: ExpertiseArea[] = [
     promise:
       "Change the organisation, not just the technology. Otherwise nothing changes.",
     lead: "Programmes fail on organisation design far more often than on technology. Our experts work on the operating model itself: roles, handovers, sourcing, governance and the sequencing of change.",
-    icon: "transform",
     services: [
       {
         slug: "target-operating-model",
