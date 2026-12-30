@@ -6,7 +6,8 @@ const STILL = "/art/hero-still.webp";
 const LOOP = "/art/hero-loop.webp";
 
 /**
- * The hero graphic below lg: the mark as a track, with people moving round it.
+ * The hero graphic below lg: people surface round the mark, join it, and leave
+ * again, while others move round the mark itself.
  * A rendered loop from tools/art/loop.py, in the same materials and light as
  * the icons further down the page.
  *
@@ -47,8 +48,8 @@ export function HeroLoop({ className = "" }: { className?: string }) {
       <img
         src={src}
         alt=""
-        width={820}
-        height={343}
+        width={780}
+        height={360}
         fetchPriority="high"
         className={className}
       />

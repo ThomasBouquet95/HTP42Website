@@ -17,6 +17,6 @@ are positioned inside a circle. Materials and lights are shared, so a new object
 The phone hero is a loop, from the same materials and figures:
 
 ```sh
-venv/bin/python loop.py frames 120 900 16        # about ten minutes
-venv/bin/python loop_encode.py frames ../../public/art/hero-loop.webp ../../public/art/hero-still.webp
+venv/bin/python loop.py frames 144 900 16        # about fifteen minutes
+venv/bin/python loop_encode.py frames ../../public/art/hero-loop.webp ../../public/art/hero-still.webp 16
 ```
