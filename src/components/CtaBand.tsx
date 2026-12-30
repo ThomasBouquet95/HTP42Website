@@ -154,11 +154,23 @@ function reach() {
 /** An oversized, very low-contrast mark bleeding off the right edge. */
 function Backdrop() {
   return (
-    <div
-      className="pointer-events-none absolute -right-24 -bottom-28 opacity-[0.045] md:-right-12"
-      aria-hidden="true"
-    >
-      <Mark className="h-[22rem] w-auto text-white md:h-[30rem]" />
-    </div>
+    <>
+      {/*
+        A single soft wash of brand light from the upper left, so the band
+        reads as a lit surface rather than a flat rectangle of ink. It sits
+        behind the mark and well under the text, at an opacity low enough
+        that it never touches the contrast of anything on top of it.
+      */}
+      <div
+        className="pointer-events-none absolute -top-40 -left-32 h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(circle,rgba(30,145,249,0.16),transparent_68%)] blur-3xl"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute -right-24 -bottom-28 opacity-[0.045] md:-right-12"
+        aria-hidden="true"
+      >
+        <Mark className="h-[22rem] w-auto text-white md:h-[30rem]" />
+      </div>
+    </>
   );
 }

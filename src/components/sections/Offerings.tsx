@@ -37,14 +37,14 @@ export function Offerings() {
           role="group"
           aria-label="How we work with you"
           tabIndex={0}
-          className="no-scrollbar mt-14 md:mt-16 max-sm:-mx-5 max-sm:snap-x max-sm:snap-mandatory max-sm:overflow-x-auto max-sm:px-5 max-sm:pb-3 max-sm:focus-visible:outline-2 max-sm:focus-visible:outline-offset-4 max-sm:focus-visible:outline-brand"
+          className="no-scrollbar mt-14 md:mt-16 max-sm:-mx-5 max-sm:scroll-px-5 max-sm:snap-x max-sm:snap-mandatory max-sm:overflow-x-auto max-sm:px-5 max-sm:pb-3 max-sm:focus-visible:outline-2 max-sm:focus-visible:outline-offset-4 max-sm:focus-visible:outline-brand"
         >
-          <Stagger className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-ink/10 bg-ink/10 max-sm:flex max-sm:gap-3 max-sm:overflow-visible max-sm:rounded-none max-sm:border-0 max-sm:bg-transparent lg:grid-cols-2 lg:grid-rows-[repeat(7,auto)] lg:gap-y-0">
+          <Stagger className="grid grid-cols-1 gap-4 md:gap-5 max-sm:flex max-sm:gap-3 max-sm:overflow-visible lg:grid-cols-2 lg:grid-rows-[repeat(7,auto)] lg:gap-y-0">
             {offerings.map((offering) => (
               <StaggerItem
                 key={offering.slug}
                 as="article"
-                className="grid bg-paper px-7 pt-7 pb-8 transition-colors duration-700 hover:bg-brand-soft/35 max-sm:w-[88%] max-sm:shrink-0 max-sm:snap-start max-sm:rounded-lg max-sm:border max-sm:border-ink/12 md:px-10 md:pt-9 md:pb-10 lg:row-span-7 lg:grid-rows-subgrid"
+                className="grid px-7 pt-7 pb-8 max-sm:w-[88%] max-sm:shrink-0 max-sm:snap-start md:px-10 md:pt-9 md:pb-10 rounded-xl border border-ink/10 bg-paper shadow-[0_1px_2px_rgba(10,15,28,0.04)] transition-all duration-500 hover:border-ink/20 hover:shadow-[0_8px_28px_-12px_rgba(10,15,28,0.18)] lg:row-span-7 lg:grid-rows-subgrid"
               >
                 {/* 1. number, on its own rule */}
                 <div className="flex items-center gap-5">

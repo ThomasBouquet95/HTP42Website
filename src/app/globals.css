@@ -187,15 +187,18 @@
   }
 }
 
-/* Vertical rhythm for full sections */
+/* Vertical rhythm for full sections.
+ *
+ * It used to cap at 9.5rem, which put 244px of nothing between every pair of
+ * sections and made padding alone 14% of an eleven thousand pixel page. The
+ * cards carry their own edges now, so the space between sections no longer
+ * has to do the separating on its own. */
 @utility section {
-  /* The floor is set for a phone, where 4.5rem top and bottom put 150px of
-     nothing between every section. Desktop is capped and unchanged. */
-  padding-block: clamp(3.25rem, 2.25rem + 6vw, 9.5rem);
+  padding-block: clamp(3rem, 2.25rem + 4vw, 7rem);
 }
 
 @utility section-sm {
-  padding-block: clamp(3rem, 2rem + 4vw, 5.5rem);
+  padding-block: clamp(2.5rem, 2rem + 3vw, 4.5rem);
 }
 
 /* ==========================================================================

@@ -28,14 +28,14 @@ export function ThreeSides() {
       role="group"
       aria-label="Why the network works, from three sides"
       tabIndex={0}
-      className="no-scrollbar max-sm:-mx-5 max-sm:snap-x max-sm:snap-mandatory max-sm:overflow-x-auto max-sm:px-5 max-sm:pb-3 max-sm:focus-visible:outline-2 max-sm:focus-visible:outline-offset-4 max-sm:focus-visible:outline-brand"
+      className="no-scrollbar max-sm:-mx-5 max-sm:scroll-px-5 max-sm:snap-x max-sm:snap-mandatory max-sm:overflow-x-auto max-sm:px-5 max-sm:pb-3 max-sm:focus-visible:outline-2 max-sm:focus-visible:outline-offset-4 max-sm:focus-visible:outline-brand"
     >
-      <Stagger className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-ink/10 bg-ink/10 max-sm:flex max-sm:gap-3 max-sm:overflow-visible max-sm:rounded-none max-sm:border-0 max-sm:bg-transparent lg:grid-cols-3 lg:grid-rows-[auto_auto_auto_auto_1fr] lg:gap-y-0">
+      <Stagger className="grid grid-cols-1 gap-4 max-sm:flex max-sm:gap-3 max-sm:overflow-visible lg:grid-cols-3 lg:grid-rows-[auto_auto_auto_auto_1fr] lg:gap-y-0">
         {audiences.map((audience) => (
             <StaggerItem
               key={audience.index}
               as="article"
-              className="group grid bg-paper p-6 transition-colors duration-700 hover:bg-brand-soft/35 max-sm:w-[84%] max-sm:shrink-0 max-sm:snap-start max-sm:rounded-lg max-sm:border max-sm:border-ink/12 md:p-7 lg:row-span-5 lg:grid-rows-subgrid"
+              className="group grid p-6 md:p-7 max-sm:w-[84%] max-sm:shrink-0 max-sm:snap-start rounded-xl border border-ink/10 bg-paper shadow-[0_1px_2px_rgba(10,15,28,0.04)] transition-all duration-500 hover:border-ink/20 hover:shadow-[0_8px_28px_-12px_rgba(10,15,28,0.18)]  lg:row-span-5 lg:grid-rows-subgrid"
             >
               <div className="flex items-baseline justify-between gap-4">
                 <span className="eyebrow tnum text-ink-300">

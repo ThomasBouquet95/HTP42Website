@@ -195,9 +195,9 @@ function Detail({ study }: { study: CaseStudy }) {
       </p>
 
       {/* What it moved */}
-      <dl className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-ink/10 bg-ink/10 sm:grid-cols-3">
+      <dl className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         {study.metrics.map((m) => (
-          <div key={m.label} className="bg-paper px-6 py-6">
+          <div key={m.label} className="rounded-xl border border-ink/10 bg-paper px-6 py-6">
             <dt className="sr-only">{m.label}</dt>
             <dd>
               <span className="block text-figure leading-none tracking-[-0.03em] text-brand">

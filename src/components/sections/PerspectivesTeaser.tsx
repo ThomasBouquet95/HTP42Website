@@ -27,12 +27,12 @@ export function PerspectivesTeaser() {
           lead={copy.home.perspectives.lead}
         />
 
-        <Stagger className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-ink/10 bg-ink/10 md:mt-16 md:grid-cols-3">
+        <Stagger className="mt-14 grid grid-cols-1 gap-4 md:mt-16 md:gap-5 md:grid-cols-3">
           {featuredPerspectives.map((piece) => (
             <StaggerItem key={piece.slug}>
               <a
                 href={requestLink(piece.title)}
-                className="group flex h-full flex-col bg-paper p-7 transition-colors duration-700 hover:bg-paper-2 md:p-8"
+                className="group flex h-full flex-col p-7 md:p-8 rounded-xl border border-ink/10 bg-paper shadow-[0_1px_2px_rgba(10,15,28,0.04)] transition-all duration-500 hover:border-ink/20 hover:shadow-[0_8px_28px_-12px_rgba(10,15,28,0.18)]"
               >
                 <div className="flex items-baseline justify-between gap-4">
                   <span className="eyebrow text-brand">{piece.category}</span>

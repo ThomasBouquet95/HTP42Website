@@ -30,14 +30,14 @@ export function ExpertiseAreas() {
           lead={copy.home.expertise.lead}
         />
 
-        <Stagger className="no-scrollbar mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-ink/10 bg-ink/10 max-sm:-mx-5 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:gap-3 max-sm:overflow-x-auto max-sm:rounded-none max-sm:border-0 max-sm:bg-transparent max-sm:px-5 max-sm:pb-3 sm:grid-cols-2 md:mt-16 xl:grid-cols-4 xl:grid-rows-[auto_auto_auto_1fr] xl:gap-y-0">
+        <Stagger className="no-scrollbar mt-14 grid grid-cols-1 gap-4 max-sm:-mx-5 max-sm:flex max-sm:scroll-px-5 max-sm:snap-x max-sm:snap-mandatory max-sm:gap-3 max-sm:overflow-x-auto max-sm:px-5 max-sm:pb-3 sm:grid-cols-2 md:mt-16 xl:grid-cols-4 xl:grid-rows-[auto_auto_auto_1fr] xl:gap-y-0">
           {expertiseAreas.map((area) => (
               <StaggerItem
                 key={area.slug}
                 className="max-sm:w-[82%] max-sm:shrink-0 max-sm:snap-start xl:row-span-4 xl:grid xl:grid-rows-subgrid"
               >
                 <div
-                  className="group relative flex h-full flex-col bg-paper p-6 transition-colors duration-700 hover:bg-brand-soft/35 max-sm:rounded-lg max-sm:border max-sm:border-ink/12 md:p-7 xl:row-span-4 xl:grid xl:grid-rows-subgrid"
+                  className="group relative flex h-full flex-col p-6 md:p-7 rounded-xl border border-ink/10 bg-paper shadow-[0_1px_2px_rgba(10,15,28,0.04)] transition-all duration-500 hover:border-ink/20 hover:shadow-[0_8px_28px_-12px_rgba(10,15,28,0.18)]  xl:row-span-4 xl:grid xl:grid-rows-subgrid"
                 >
                   {/* 1. number */}
                   <span className="eyebrow tnum text-ink-200">{area.index}</span>
