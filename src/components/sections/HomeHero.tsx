@@ -71,16 +71,19 @@ export function HomeHero() {
       <div className="shell relative w-full">
         <div className="max-w-4xl">
           {/* Below lg the network leads the page instead of sitting behind the
-              headline as a watermark. A shallow band, centred: it introduces
-              the headline and leaves the first screen to it. */}
+              headline as a watermark. A shallow band, edge to edge on a phone:
+              it introduces the headline and leaves the first screen to it. */}
           <motion.div
-            className="mx-auto mb-2 w-full max-w-[17rem] sm:mx-0 sm:mb-9 sm:max-w-[25rem] lg:hidden"
+            className="mb-3 max-sm:-mx-5 sm:mb-9 sm:max-w-[30rem] lg:hidden"
             initial={reduced ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1, ease: EASE }}
             aria-hidden="true"
           >
-            <LogoField compact className="h-auto w-full" taps={taps} />
+            <LogoField
+              compact
+              className="h-auto w-full overflow-visible"
+              taps={taps} />
           </motion.div>
 
           {/* The one thing on the page with a date on it, so it opens the
@@ -97,33 +100,33 @@ export function HomeHero() {
                 and the dates, on one small card. */}
             <a
               href="#event"
-              className="group inline-flex w-full max-w-[27rem] items-center gap-3.5 rounded-2xl bg-white/[0.07] p-2 pr-3 ring-1 ring-white/12 backdrop-blur-md transition-[background-color,box-shadow] duration-500 ring-inset hover:bg-white/[0.12] hover:ring-white/30"
+              className="group inline-flex max-w-full items-center gap-2.5 rounded-xl bg-white/[0.07] p-1.5 pr-2.5 ring-1 ring-white/12 backdrop-blur-md transition-[background-color,box-shadow] duration-500 ring-inset hover:bg-white/[0.12] hover:ring-white/30"
             >
-              <span className="relative size-13 shrink-0 overflow-hidden rounded-xl sm:size-15">
+              <span className="relative size-9 shrink-0 overflow-hidden rounded-lg">
                 <Image
                   src="/events/the-human-signal-eze.jpg"
                   alt=""
                   fill
-                  sizes="128px"
+                  sizes="80px"
                   className="object-cover object-[38%_60%] transition-transform duration-700 [transition-timing-function:var(--ease-out-expo)] group-hover:scale-110"
                 />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="flex items-center gap-2">
-                  <span className="truncate text-base leading-tight font-semibold tracking-[-0.016em] text-white">
+                  <span className="truncate text-xs leading-tight font-semibold tracking-[-0.016em] text-white">
                     {copy.home.event.inviteTitle}
                   </span>
-                  <span className="shrink-0 rounded-full bg-azure px-2 py-1 text-[0.6875rem] leading-none font-semibold text-ink max-sm:sr-only">
+                  <span className="shrink-0 rounded-full bg-azure px-1.5 py-[0.1875rem] text-[0.625rem] leading-none font-semibold text-ink max-sm:sr-only">
                     {copy.home.event.inviteLabel}
                   </span>
                 </span>
-                <span className="mt-1 block truncate text-xs leading-tight text-white/70 max-sm:text-[0.8125rem]">
+                <span className="mt-0.5 block truncate text-eyebrow leading-tight text-white/70">
                   {copy.home.event.inviteDetail}
                 </span>
               </span>
-              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-white text-ink transition-colors duration-500 group-hover:bg-azure max-[22rem]:hidden">
+              <span className="ml-1.5 grid size-6 shrink-0 place-items-center rounded-full bg-white text-ink transition-colors duration-500 group-hover:bg-azure">
                 <ArrowDown
-                  className="size-4 transition-transform duration-500 group-hover:translate-y-0.5"
+                  className="size-3.5 transition-transform duration-500 group-hover:translate-y-0.5"
                   strokeWidth={2}
                   aria-hidden="true"
                 />

@@ -44,9 +44,8 @@ import { useReducedMotionSafe } from "@/components/motion/useReducedMotionSafe";
  * Two layouts, because a phone is not a small desktop. Wide puts the mark
  * large and off to the right with the headline beside it, and has to keep the
  * whole network out of the headline column. Narrow sits above the headline
- * with the full width to itself, so the ring can go all the way round, and it
- * carries fewer people at a larger size: five that can be read beat nine that
- * cannot.
+ * with the full width of the screen to itself, so it spreads sideways, and it
+ * carries fewer people at a size where each can be read.
  */
 type Spec = {
   w: number;
@@ -55,8 +54,16 @@ type Spec = {
   cy: number;
   /** How much bigger than its own 100 × 55.48 artboard the mark is drawn. */
   scale: number;
-  /** Which anchors carry a person, how far out, and on what cycle. */
-  ring: { anchor: number; reach: number; period: number; phase: number; size: number }[];
+  /** Which anchors carry a person, how far out, and on what cycle. `at` puts
+   * someone at an exact place instead, for a field too shallow for `reach`. */
+  ring: {
+    anchor: number;
+    reach: number;
+    period: number;
+    phase: number;
+    size: number;
+    at?: [number, number];
+  }[];
   /** Ring neighbours joined to each other. */
   peers: [number, number][];
   /** The degree beyond the ring: reached through someone rather than by us. */
@@ -89,6 +96,7 @@ const ANCHOR_PTS: [number, number][] = [
   [79.62, 44.35], // under the small loop
   [37.65, 54.26], // under the large loop, inboard
   [20.72, 54.17], // under the large loop
+  [0.03, 26.83], // far left
 ];
 
 function build(spec: Spec) {
@@ -110,8 +118,8 @@ function build(spec: Spec) {
       ...b,
       ax: a.x,
       ay: a.y,
-      x: a.x + (dx / len) * b.reach,
-      y: a.y + (dy / len) * b.reach,
+      x: b.at?.[0] ?? a.x + (dx / len) * b.reach,
+      y: b.at?.[1] ?? a.y + (dy / len) * b.reach,
     };
   });
   // Faint fixed dots behind everything. Not people and not links: the sense
@@ -171,29 +179,37 @@ const WIDE = build({
 });
 
 /**
- * The phone. The mark is smaller so the people can be bigger: at the width a
- * phone actually has, nine of them would be seven pixels across and read as
- * dots. Five, all the way round, at a size where the figure inside is legible.
- * No outer degree: at this size it would be a smudge.
+ * The phone. A shallow band as wide as the screen, drawn at about one unit to
+ * the pixel: the mark in the middle, three people out to each side, and two
+ * smaller ones at the very edges so the network reads as running on past them.
+ * Everyone is placed by hand, because pushing them out evenly from the mark
+ * would need a field as tall as it is wide.
+ *
+ * One period for all, two seconds apart and taking turns by side. With so few,
+ * periods of their own would now and then empty a whole side.
  */
 const NARROW = build({
-  w: 384,
-  h: 200,
-  cx: 192,
-  cy: 101,
-  scale: 1.45,
-  r: 19,
-  guard: 22,
-  dust: 14,
+  w: 390,
+  h: 158,
+  cx: 195,
+  cy: 79,
+  scale: 1.32,
+  r: 16.5,
+  guard: 8,
+  dust: 18,
   ring: [
-    { anchor: 0, reach: 52, period: 9.6, phase: 0.4, size: 1.0 },
-    { anchor: 2, reach: 54, period: 11.3, phase: 3.4, size: 0.94 },
-    { anchor: 4, reach: 56, period: 10.2, phase: 6.1, size: 1.0 },
-    { anchor: 6, reach: 52, period: 12.1, phase: 1.8, size: 0.96 },
-    { anchor: 8, reach: 52, period: 10.8, phase: 4.7, size: 1.0 },
+    { anchor: 9, at: [50, 82], reach: 0, period: 12, phase: 0, size: 1.0 },
+    { anchor: 0, at: [104, 27], reach: 0, period: 12, phase: 10, size: 0.92 },
+    { anchor: 3, at: [296, 26], reach: 0, period: 12, phase: 6, size: 0.96 },
+    { anchor: 4, at: [344, 80], reach: 0, period: 12, phase: 2, size: 1.0 },
+    { anchor: 5, at: [288, 132], reach: 0, period: 12, phase: 8, size: 0.92 },
+    { anchor: 8, at: [98, 132], reach: 0, period: 12, phase: 4, size: 0.96 },
   ],
-  peers: [[0, 1], [1, 2], [2, 3], [3, 4]],
-  satellites: [],
+  peers: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0]],
+  satellites: [
+    { via: 0, x: 15, y: 40, size: 0.6 },
+    { via: 3, x: 376, y: 126, size: 0.6 },
+  ],
 });
 
 /** How many clicks can be in flight at once. */
