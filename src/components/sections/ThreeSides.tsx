@@ -1,78 +1,100 @@
+"use client";
+
+import Image from "next/image";
 import { Check } from "lucide-react";
-import { Stagger, StaggerItem } from "@/components/motion/Reveal";
+import { useTabs } from "@/components/motion/useTabs";
 import { audiences } from "@/content/audiences";
 
+/** One rendered object per audience, in the order of the content. */
+const ART = ["/art/clients.webp", "/art/leaders.webp", "/art/experts.webp"];
+
 /**
- * The three sided proposition, as one grid. Shared by the homepage network
- * section and the network page so the argument reads identically in both
- * places rather than drifting into two versions of itself.
+ * The three sided proposition. A reader is one of the three, never all of
+ * them, so they pick their side and get one argument at a readable size
+ * instead of three set small next to each other.
  *
- * These ran on a blue ground for a while, to lift them off the page. They now
- * use the same paper cards and hairline grid as every other card set on the
- * site, and carry a diagram each in the house style, which does the lifting
- * without a second colour system to maintain.
- *
- * At three up the cards are a row subgrid: the diagram, the label, the
- * situation and the "what changes" list each share a track across all three,
- * so the lists start on the same line even though the paragraphs above them
- * differ in length.
+ * All three panels stay in the document and share a grid cell from lg up, so
+ * switching does not move the page.
  */
 export function ThreeSides() {
-  return (
-    /*
-     * On phones the three cards become a swipe track rather than 1800px of
-     * stacked reading. The cards hold no links, so the track itself carries
-     * the focus and the label that make it operable from a keyboard.
-     */
-    <div
-      role="group"
-      aria-label="Why the network works, from three sides"
-      tabIndex={0}
-      className="no-scrollbar max-sm:-mx-5 max-sm:scroll-px-5 max-sm:snap-x max-sm:snap-mandatory max-sm:overflow-x-auto max-sm:px-5 max-sm:pb-3 max-sm:focus-visible:outline-2 max-sm:focus-visible:outline-offset-4 max-sm:focus-visible:outline-brand"
-    >
-      <Stagger className="grid grid-cols-1 gap-4 max-sm:flex max-sm:gap-3 max-sm:overflow-visible lg:grid-cols-3 lg:grid-rows-[auto_auto_auto_auto_1fr] lg:gap-y-0">
-        {audiences.map((audience) => (
-            <StaggerItem
-              key={audience.index}
-              as="article"
-              className="group grid p-6 md:p-7 max-sm:w-[84%] max-sm:shrink-0 max-sm:snap-start card card-lift  lg:row-span-5 lg:grid-rows-subgrid"
-            >
-              <div className="flex items-baseline justify-between gap-4">
-                <span className="eyebrow tnum text-ink-300">
-                  {audience.index}
-                </span>
-                <span className="eyebrow text-brand">For {audience.who}</span>
-              </div>
+  const { active, tab, panel } = useTabs(audiences.length);
 
-              <h4 className="mt-7 max-w-[22ch] text-lg leading-tight tracking-[-0.024em] text-ink transition-colors duration-500 group-hover:text-brand md:text-lg">
+  return (
+    <div className="stage overflow-hidden rounded-3xl p-3 sm:p-5">
+      <div
+        role="tablist"
+        aria-label="Why the network works, from three sides"
+        className="relative grid grid-cols-3 rounded-2xl bg-white/70 p-1"
+      >
+        <span
+          className="absolute inset-y-1 left-1 w-[calc((100%-0.5rem)/3)] rounded-xl bg-brand transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)]"
+          style={{ transform: `translateX(${active * 100}%)` }}
+          aria-hidden="true"
+        />
+        {audiences.map((audience, i) => (
+          <button
+            key={audience.index}
+            {...tab(i)}
+            className={`relative cursor-pointer rounded-xl px-1 py-3 text-xs leading-tight font-semibold tracking-[-0.012em] transition-colors duration-300 sm:text-base ${
+              active === i ? "text-white" : "text-ink-600 hover:text-brand"
+            }`}
+          >
+            For {audience.who}
+          </button>
+        ))}
+      </div>
+
+      <div className="mt-3 grid sm:mt-4">
+        {audiences.map((audience, i) => (
+          <article
+            key={audience.index}
+            {...panel(i)}
+            className={`grid items-center gap-x-10 transition-opacity duration-500 [grid-area:1/1] lg:grid-cols-[minmax(0,2fr)_minmax(0,5fr)] ${
+              active === i ? "opacity-100" : "invisible opacity-0 max-lg:hidden"
+            }`}
+          >
+            <Image
+              src={ART[i]}
+              alt=""
+              width={480}
+              height={480}
+              sizes="(min-width: 1024px) 340px, 208px"
+              className={`mx-auto w-52 transition-transform duration-700 [transition-timing-function:var(--ease-out-expo)] lg:w-full lg:max-w-85 ${
+                active === i ? "scale-100" : "scale-90"
+              }`}
+            />
+
+            <div className="rounded-2xl bg-white p-5 sm:p-8">
+              <h4 className="max-w-[26ch] text-xl leading-[1.15] font-semibold tracking-[-0.026em] text-ink md:text-2xl">
                 {audience.label}
               </h4>
-
-              <p className="mt-4 max-w-[40ch] text-sm leading-relaxed text-ink-600">
+              <p className="mt-3 max-w-[68ch] text-base leading-normal text-ink-400">
                 {audience.problem}
               </p>
 
-              <div className="mt-7 border-t border-ink/[0.09] pt-5">
-                <h5 className="eyebrow text-ink-300">What changes</h5>
-                <ul className="mt-4 flex flex-col gap-2.5">
-                  {audience.gains.map((gain) => (
-                    <li
-                      key={gain}
-                      className="flex gap-2.5 text-xs leading-snug text-ink-600"
+              <h5 className="mt-6 text-sm font-semibold text-brand">
+                What changes
+              </h5>
+              <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
+                {audience.gains.map((gain) => (
+                  <li
+                    key={gain}
+                    className="flex gap-3 rounded-xl bg-paper-2 p-4 text-sm leading-snug font-medium text-ink"
+                  >
+                    <span
+                      className="grid size-5 shrink-0 place-items-center rounded-full bg-brand text-white"
+                      aria-hidden="true"
                     >
-                      <Check
-                        className="mt-[0.1875rem] size-3 shrink-0 text-brand"
-                        strokeWidth={2.5}
-                        aria-hidden="true"
-                      />
-                      {gain}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </StaggerItem>
+                      <Check className="size-3" strokeWidth={3} />
+                    </span>
+                    {gain}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
         ))}
-      </Stagger>
+      </div>
     </div>
   );
 }

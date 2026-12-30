@@ -3,11 +3,10 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { Marquee } from "@/components/ui/Marquee";
+import { ClientStrip } from "@/components/ui/ClientStrip";
 import { LogoField } from "@/components/ui/LogoField";
 import { usePointerField } from "@/components/motion/usePointerField";
 import { RevealLines } from "@/components/motion/Reveal";
-import { capabilityKeywords } from "@/content/site";
 import { Accent } from "@/components/ui/Accent";
 import { copy } from "@/content/copy";
 import { useReducedMotionSafe } from "@/components/motion/useReducedMotionSafe";
@@ -35,7 +34,7 @@ export function HomeHero() {
   return (
     <section
       ref={sectionRef}
-      className="grain relative flex min-h-[clamp(38rem,92svh,58rem)] flex-col justify-end overflow-hidden bg-ink pt-28 pb-0 md:pt-32"
+      className="grain relative flex min-h-[clamp(36rem,90svh,50rem)] flex-col justify-end overflow-hidden bg-ink pt-28 pb-0 md:pt-32"
     >
       {/* Ambient field: two fixed washes of light and the faint twelve column
           grid the page is built on. Nothing in here reacts to the cursor. */}
@@ -92,7 +91,7 @@ export function HomeHero() {
             initial={reduced ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.08, ease: EASE }}
-            className="mb-7"
+            className="mb-6"
           >
             <a
               href="#event"
@@ -121,7 +120,7 @@ export function HomeHero() {
           </h1>
 
           <motion.p
-            className="lead mt-8 max-w-xl text-white/60"
+            className="lead mt-6 max-w-xl text-white/60"
             initial={reduced ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.55, ease: EASE }}
@@ -130,7 +129,7 @@ export function HomeHero() {
           </motion.p>
 
           <motion.div
-            className="mt-10 flex flex-wrap items-center gap-3"
+            className="mt-8 flex flex-wrap items-center gap-3"
             initial={reduced ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.66, ease: EASE }}
@@ -155,31 +154,14 @@ export function HomeHero() {
         </div>
       </div>
 
-      {/* Capability marquee on the section seam */}
+      {/* Who already trusts the firm, on the first screen. */}
       <motion.div
-        className="rule-on-dark relative mt-20 py-5 md:mt-24"
+        className="shell relative mt-12 pb-9 md:mt-14 md:pb-10"
         initial={reduced ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 0.95 }}
+        transition={{ duration: 1, delay: 0.85 }}
       >
-        <Marquee items={capabilityKeywords} onDark duration={58} />
-      </motion.div>
-
-      {/* Scroll cue */}
-      <motion.div
-        className="pointer-events-none absolute right-5 bottom-24 hidden items-center gap-2.5 lg:flex xl:right-16"
-        initial={reduced ? false : { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 1.2 }}
-        aria-hidden="true"
-      >
-        <span className="eyebrow text-white/50">Scroll</span>
-        <motion.span
-          animate={reduced ? { y: 0 } : { y: [0, 6, 0] }}
-          transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-        >
-          <ArrowDown className="size-3.5 text-azure/60" strokeWidth={1.75} />
-        </motion.span>
+        <ClientStrip />
       </motion.div>
     </section>
   );

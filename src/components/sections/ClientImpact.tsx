@@ -67,12 +67,11 @@ export function ClientImpact() {
           lead={copy.home.cases.lead}
         />
 
-        <Stagger className="mt-14 border-t border-ink/12 md:mt-16">
-          {caseStudies.map((study, i) => (
+        <Stagger className="mt-8 border-t border-line md:mt-10">
+          {caseStudies.map((study) => (
             <StaggerItem key={study.slug}>
               <Row
                 study={study}
-                index={i + 1}
                 open={open.includes(study.slug)}
                 onToggle={() => toggle(study.slug)}
                 reduced={reduced}
@@ -87,13 +86,11 @@ export function ClientImpact() {
 
 function Row({
   study,
-  index,
   open,
   onToggle,
   reduced,
 }: {
   study: CaseStudy;
-  index: number;
   open: boolean;
   onToggle: () => void;
   reduced: boolean;
@@ -102,7 +99,7 @@ function Row({
   const buttonId = `${panelId}-control`;
 
   return (
-    <div className="border-b border-ink/12">
+    <div className="border-b border-line">
       <h3>
         <button
           type="button"
@@ -110,42 +107,38 @@ function Row({
           onClick={onToggle}
           aria-expanded={open}
           aria-controls={panelId}
-          className="group flex w-full items-start gap-5 py-6 text-left transition-colors duration-500 hover:bg-brand/[0.025] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand md:gap-8 md:py-7"
+          className="group flex w-full cursor-pointer items-center gap-5 py-5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand md:gap-8"
         >
-          <span className="eyebrow tnum mt-1.5 w-7 shrink-0 text-ink-300">
-            {String(index).padStart(2, "0")}
-          </span>
-
-          <span className="min-w-0 flex-1">
-            <span className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-              <span className="text-lg leading-tight tracking-[-0.024em] text-ink transition-colors duration-500 group-hover:text-brand md:text-xl">
+          {/* From lg the row runs across the page as three columns: what it
+              was, what it did, who and how long. Phones get the first alone;
+              the rest is waiting when the row opens. */}
+          <span className="grid min-w-0 flex-1 gap-x-10 gap-y-2 lg:grid-cols-[minmax(0,5fr)_minmax(0,5fr)_minmax(0,3fr)] lg:items-center">
+            <span>
+              <span className="text-lg leading-tight font-semibold tracking-[-0.022em] text-ink transition-colors duration-500 group-hover:text-brand">
                 {study.title}
               </span>
-              <span className="eyebrow text-brand">{study.year}</span>
+              <span className="mt-1 block text-xs leading-snug text-ink-400">
+                {study.kicker}
+              </span>
             </span>
 
-            <span className="mt-2 block text-xs leading-snug font-medium text-ink-400">
-              {study.kicker}
-            </span>
-
-            {/* The one line consequence, and who and how long. Both are
-                closed captions on a phone: four wrapped lines each, times
-                seven engagements, is three screens of list to scroll past
-                before anything else on the page. They come back the moment
-                the row is open. */}
-            <span className="mt-3 hidden max-w-[62ch] text-sm leading-relaxed text-ink-600 sm:block">
+            <span className="hidden text-sm leading-normal text-ink-600 sm:block">
               {study.headline}
             </span>
 
-            <span className="mt-3 hidden text-xs text-ink-300 sm:block">
-              {study.clientType} · {study.duration} · {study.team}
+            <span className="hidden text-xs leading-normal text-ink-300 sm:block">
+              <span className="block text-ink-600">{study.clientType}</span>
+              <span className="block">
+                {study.duration} · {study.team} ·{" "}
+                <span className="font-medium text-brand">{study.year}</span>
+              </span>
             </span>
           </span>
 
           {/* A plus that becomes a minus. Two strokes rather than a swapped
               icon, so the change is one rotation and never a reflow. */}
           <span
-            className="relative mt-1 grid size-9 shrink-0 place-items-center rounded-full border border-ink/15 text-ink transition-colors duration-500 group-hover:border-brand group-hover:text-brand"
+            className="relative grid size-9 shrink-0 place-items-center rounded-full border border-ink/15 text-ink transition-colors duration-500 group-hover:border-brand group-hover:text-brand"
             aria-hidden="true"
           >
             <Plus
@@ -184,10 +177,10 @@ function Row({
 
 function Detail({ study }: { study: CaseStudy }) {
   return (
-    <div className="pb-10 md:pb-12 md:pl-[3.25rem]">
+    <div className="pt-1 pb-8 md:pb-10">
       {/* On a phone the row above shows neither of these, so the panel opens
           with them. */}
-      <p className="mb-7 max-w-[62ch] text-sm leading-relaxed text-ink-600 sm:hidden">
+      <p className="mb-3 max-w-[62ch] text-sm leading-relaxed text-ink-600 sm:hidden">
         {study.headline}
       </p>
       <p className="mb-7 text-xs text-ink-300 sm:hidden">
@@ -197,7 +190,7 @@ function Detail({ study }: { study: CaseStudy }) {
       {/* What it moved */}
       <dl className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         {study.metrics.map((m) => (
-          <div key={m.label} className="card px-6 py-6">
+          <div key={m.label} className="rounded-2xl bg-paper-2 px-6 py-5">
             <dt className="sr-only">{m.label}</dt>
             <dd>
               <span className="block text-figure leading-none tracking-[-0.03em] text-brand">
@@ -211,12 +204,12 @@ function Detail({ study }: { study: CaseStudy }) {
         ))}
       </dl>
 
-      <div className="mt-10 grid grid-cols-1 gap-x-12 gap-y-10 lg:grid-cols-2">
+      <div className="mt-8 grid grid-cols-1 gap-x-12 gap-y-8 lg:grid-cols-2">
         <Part heading="The problem" lead={study.challenge} body={study.challengeDetail} />
         <Part heading="What we did" lead={study.approach} body={study.approachDetail} />
       </div>
 
-      <div className="mt-10">
+      <div className="mt-8">
         <p className="eyebrow text-ink-300">What changed</p>
         <dl className="mt-5 grid grid-cols-1 gap-x-10 gap-y-6 md:grid-cols-3">
           {study.outcomes.map((o) => (

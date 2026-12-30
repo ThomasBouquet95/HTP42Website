@@ -40,13 +40,13 @@ export function CtaBand({
     >
       <Backdrop />
       <div className="shell section relative">
-        <div className="grid grid-cols-1 gap-x-12 gap-y-10 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-x-12 gap-y-6 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <Reveal>
               <Eyebrow onDark>{eyebrow}</Eyebrow>
             </Reveal>
             <Reveal delay={0.06}>
-              <h2 className="mt-7 max-w-[20ch] text-display-sm text-white md:text-display">
+              <h2 className="mt-4 max-w-[20ch] text-display-sm text-white md:text-display">
                 {title ?? (
                   <>
                     Tell us what you need.
@@ -70,7 +70,7 @@ export function CtaBand({
             </Reveal>
 
             <Reveal delay={0.18}>
-              <div className="mt-9 flex flex-wrap items-center gap-3">
+              <div className="mt-6 flex flex-wrap items-center gap-3">
                 <Button href={primary.href} variant="light" size="lg" withArrow>
                   {primary.label}
                 </Button>
@@ -87,7 +87,7 @@ export function CtaBand({
             </Reveal>
 
             <Reveal delay={0.24}>
-              <ul className="rule-on-dark mt-10 flex flex-col gap-3 pt-6">
+              <ul className="rule-on-dark mt-7 flex flex-wrap gap-x-7 gap-y-3 pt-5">
                 {reach().map((item) => (
                   <li key={item.label}>
                     {item.href ? (

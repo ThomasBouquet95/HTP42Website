@@ -170,27 +170,3 @@ export function RevealLines({
     </span>
   );
 }
-
-/** A hairline that draws itself across on entry. Used as a section opener. */
-export function DrawRule({
-  className = "",
-  delay = 0,
-  onDark = false,
-}: {
-  className?: string;
-  delay?: number;
-  onDark?: boolean;
-}) {
-  const reduced = useReducedMotionSafe();
-  return (
-    <motion.div
-      className={`h-px w-full origin-left ${
-        onDark ? "bg-white/18" : "bg-ink/12"
-      } ${className}`}
-      initial={reduced ? false : { scaleX: 0 }}
-      whileInView={{ scaleX: 1 }}
-      viewport={{ once: true }}
-      transition={{ duration: 1.1, delay, ease: EASE }}
-    />
-  );
-}

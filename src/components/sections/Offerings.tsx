@@ -1,22 +1,32 @@
+"use client";
+
+import Image from "next/image";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { Stagger, StaggerItem } from "@/components/motion/Reveal";
+import { Mark } from "@/components/ui/Logo";
+import { Reveal } from "@/components/motion/Reveal";
+import { useTabs } from "@/components/motion/useTabs";
 import { offerings } from "@/content/offerings";
 import { copy } from "@/content/copy";
 
+/** One rendered scene per offering, in public/art. */
+const SCENES: Record<string, string> = {
+  "expert-deployment": "/art/deploy.webp",
+  "consulting-projects": "/art/project.webp",
+};
+
 /**
- * The two ways clients work with HTP42. This is the commercial model, so it
- * earns full width cards: the distinction between embedding experts and
- * handing over a whole solution is the thing prospects most need to understand
- * before they call.
+ * The two ways clients work with HTP42, drawn as what they are: one firm, and
+ * a line out to two bubbles. Expert Deployment is one of ours standing inside
+ * the client's team; Consulting Projects is a whole team of ours round a
+ * finished piece of work.
  *
- * Layout note: at two up the cards are a row subgrid, so the number, the name,
- * the promise, the paragraph and each of the three defining points share their
- * track with the matching element in the other card. Everything reads across
- * as well as down, and the two cards are the same height by construction
- * rather than by luck. No icons: with the diagrams gone the typography and the
- * hairline rules carry the structure.
+ * Both names, promises and scenes are always on screen. Choosing a bubble
+ * lights the line to it and shows its detail underneath. Both details share
+ * one grid cell from lg up, so switching never changes the page height.
  */
 export function Offerings() {
+  const { active, tab, panel } = useTabs(offerings.length);
+
   return (
     <section id="offerings" className="section">
       <div className="shell">
@@ -27,103 +37,149 @@ export function Offerings() {
           lead={copy.home.offerings.lead}
         />
 
-        {/*
-          On phones the two cards were 1500px of stacked reading. They become a
-          swipe track, with the second card peeking in so it is clearly there.
-          The cards hold no links, so the track carries the focus and label
-          that keep it operable from a keyboard.
-        */}
-        <div
-          role="group"
-          aria-label="How we work with you"
-          tabIndex={0}
-          className="no-scrollbar mt-14 md:mt-16 max-sm:-mx-5 max-sm:scroll-px-5 max-sm:snap-x max-sm:snap-mandatory max-sm:overflow-x-auto max-sm:px-5 max-sm:pb-3 max-sm:focus-visible:outline-2 max-sm:focus-visible:outline-offset-4 max-sm:focus-visible:outline-brand"
-        >
-          <Stagger className="grid grid-cols-1 gap-4 md:gap-5 max-sm:flex max-sm:gap-3 max-sm:overflow-visible lg:grid-cols-2 lg:grid-rows-[repeat(7,auto)] lg:gap-y-0">
-            {offerings.map((offering) => (
-              <StaggerItem
-                key={offering.slug}
-                as="article"
-                className="grid px-7 pt-7 pb-8 max-sm:w-[88%] max-sm:shrink-0 max-sm:snap-start md:px-10 md:pt-9 md:pb-10 card card-lift lg:row-span-7 lg:grid-rows-subgrid"
+        <Reveal className="mt-8 md:mt-10">
+          <div className="stage rounded-3xl px-3 pt-7 pb-3 sm:px-5 sm:pb-5 md:pt-9">
+            <div
+              role="tablist"
+              aria-label={copy.home.offerings.eyebrow}
+              className="relative grid grid-cols-2 [--bubble:clamp(7.25rem,21vw,16rem)]"
+            >
+              {/* The line. Bubble centres sit at a quarter and three quarters
+                  of the width, the firm at the half. */}
+              <div
+                className="pointer-events-none absolute inset-x-1/4 top-[calc(var(--bubble)/2)] h-0.5 -translate-y-1/2 bg-brand/20"
+                aria-hidden="true"
               >
-                {/* 1. number, on its own rule */}
-                <div className="flex items-center gap-5">
-                  <span className="eyebrow tnum text-ink-300">
-                    {offering.index}
-                  </span>
-                  <span aria-hidden="true" className="h-px flex-1 bg-ink/12" />
-                </div>
+                <span
+                  className={`absolute top-0 h-full w-1/2 bg-azure transition-[left] duration-700 [transition-timing-function:var(--ease-out-expo)] ${
+                    active === 0 ? "left-0" : "left-1/2"
+                  }`}
+                />
+                <span
+                  key={active}
+                  className={`line-pulse absolute top-1/2 size-2.5 rounded-full bg-azure ${
+                    active === 0 ? "[--to:0%]" : "[--to:100%]"
+                  }`}
+                />
+                <span className="absolute top-1/2 left-1/2 grid size-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white shadow-[0_6px_20px_-6px_rgba(20,80,200,0.45)] md:size-16">
+                  <Mark className="h-auto w-5 text-brand md:w-9" />
+                </span>
+              </div>
 
-                {/* 2. name */}
-                <h3 className="mt-7 text-2xl font-semibold leading-[1.1] tracking-[-0.028em] text-ink md:text-3xl">
-                  {offering.name}
-                </h3>
-
-                {/* 3. the promise */}
-                <p className="mt-3 max-w-[42ch] text-lg leading-snug font-medium tracking-[-0.016em] text-brand md:text-lg">
-                  {offering.promise}
-                </p>
-
-                {/* 4. how it works */}
-                <p className="body-copy mt-6 max-w-[46ch]">{offering.body}</p>
-
-                {/* 5, 6, 7. the three defining points, one per track */}
-                <dl className="mt-8 grid lg:row-span-3 lg:grid-rows-subgrid">
-                  {offering.points.map((point) => (
-                    <div
-                      key={point.label}
-                      className={
-                        point.partners
-                          ? /* The one point that names companies other than
-                               HTP42, so it is the one point drawn as a panel
-                               rather than a hairline row, and inverted into
-                               the site's dark navy so it reads as a different
-                               kind of statement rather than a louder one.
-
-                               5px + pt-4 is the plain row's 1px rule plus its
-                               pt-5, split either side of the panel edge, so
-                               this label lands on exactly the same line as the
-                               third point in the card opposite. */
-                            "mt-[5px] rounded-lg bg-ink-900 px-4 pt-4 pb-5 md:px-5"
-                          : "border-t border-ink/[0.09] pt-5 pb-6 last:pb-0"
-                      }
+              {offerings.map((offering, i) => {
+                const on = active === i;
+                return (
+                  <button
+                    key={offering.slug}
+                    {...tab(i)}
+                    className="group flex cursor-pointer flex-col items-center rounded-2xl px-1 text-center"
+                  >
+                    <span
+                      className={`relative grid size-[var(--bubble)] place-items-center rounded-full bg-white transition-shadow duration-500 ${
+                        on
+                          ? "shadow-[0_0_0_3px_var(--color-azure),0_24px_48px_-20px_rgba(20,80,200,0.5)]"
+                          : "shadow-[0_0_0_1px_rgba(20,80,200,0.14),0_16px_36px_-22px_rgba(20,80,200,0.4)] group-hover:shadow-[0_0_0_2px_rgba(30,145,249,0.55),0_20px_40px_-20px_rgba(20,80,200,0.45)]"
+                      }`}
                     >
-                      <dt
-                        className={`text-base leading-snug font-medium tracking-[-0.012em] ${
-                          point.partners ? "text-white" : "text-ink"
+                      <Image
+                        src={SCENES[offering.slug]}
+                        alt=""
+                        width={640}
+                        height={640}
+                        sizes="(min-width: 1220px) 256px, 21vw"
+                        className="w-[96%] -translate-y-[5%] transition-transform duration-700 [transition-timing-function:var(--ease-out-expo)] group-hover:scale-[1.04]"
+                      />
+                    </span>
+                    <span
+                      className={`relative -mt-5 rounded-full px-3.5 py-2 text-xs leading-none font-semibold tracking-[-0.016em] whitespace-nowrap transition-colors duration-500 sm:px-6 sm:py-3 sm:text-lg md:-mt-6 ${
+                        on
+                          ? "bg-brand text-white"
+                          : "bg-white text-ink shadow-[0_0_0_1px_rgba(20,80,200,0.16)] group-hover:text-brand"
+                      }`}
+                    >
+                      {offering.name}
+                    </span>
+                    <span
+                      className={`mt-3 max-w-[18ch] text-xs leading-snug font-medium tracking-[-0.01em] transition-colors duration-500 sm:max-w-none sm:text-base ${
+                        on ? "text-brand" : "text-ink-400"
+                      }`}
+                    >
+                      {offering.promise}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="mt-6 grid">
+              {offerings.map((offering, i) => (
+                <div
+                  key={offering.slug}
+                  {...panel(i)}
+                  className={`grid grid-rows-[auto_1fr] gap-5 rounded-2xl bg-white p-4 transition-opacity duration-500 [grid-area:1/1] sm:p-6 ${
+                    active === i
+                      ? "opacity-100"
+                      : "invisible opacity-0 max-lg:hidden"
+                  }`}
+                >
+                  <h3 className="sr-only">{offering.name}</h3>
+                  <p className="max-w-[92ch] text-base leading-normal tracking-[-0.01em] text-ink">
+                    {offering.body}
+                  </p>
+
+                  <dl
+                    className={`grid gap-3 ${
+                      offering.points.some((p) => p.partners)
+                        ? "lg:grid-cols-[1fr_1fr_1.45fr]"
+                        : "lg:grid-cols-3"
+                    }`}
+                  >
+                    {offering.points.map((point) => (
+                      <div
+                        key={point.label}
+                        className={`rounded-xl p-4 sm:p-5 ${
+                          /* The one point about companies other than HTP42 is
+                             the one drawn in navy. */
+                          point.partners ? "bg-ink-900" : "bg-paper-2"
                         }`}
                       >
-                        {point.label}
-                      </dt>
-                      <dd
-                        className={`mt-2 max-w-[52ch] text-sm leading-relaxed ${
-                          point.partners ? "text-white/70" : "text-ink-400"
-                        }`}
-                      >
-                        {point.detail}
-                        {point.partners && (
-                          <ul className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1.5">
-                            <li className="eyebrow text-azure">
-                              {copy.home.offerings.partnersLabel}
-                            </li>
-                            {point.partners.map((partner) => (
-                              <li
-                                key={partner}
-                                className="rounded-full border border-white/25 bg-white/[0.06] px-2.5 py-1 text-xs font-medium tracking-[-0.006em] text-white"
-                              >
-                                {partner}
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </StaggerItem>
-            ))}
-          </Stagger>
-        </div>
+                        <dt
+                          className={`text-base leading-snug font-semibold tracking-[-0.014em] text-balance ${
+                            point.partners ? "text-white" : "text-ink"
+                          }`}
+                        >
+                          {point.label}
+                        </dt>
+                        <dd
+                          className={`mt-1.5 text-sm leading-normal ${
+                            point.partners ? "text-white/75" : "text-ink-400"
+                          }`}
+                        >
+                          {point.detail}
+                          {point.partners && (
+                            <span className="mt-3 flex flex-wrap items-center gap-2">
+                              <span className="font-medium text-azure">
+                                {copy.home.offerings.partnersLabel}
+                              </span>
+                              {point.partners.map((partner) => (
+                                <span
+                                  key={partner}
+                                  className="rounded-full bg-white/12 px-2.5 py-1 leading-none font-medium text-white"
+                                >
+                                  {partner}
+                                </span>
+                              ))}
+                            </span>
+                          )}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

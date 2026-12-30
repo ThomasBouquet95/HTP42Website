@@ -1,24 +1,24 @@
+import Image from "next/image";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { Orb, ORB_COLOURS } from "@/components/ui/Orb";
 import { Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { expertiseAreas } from "@/content/expertise";
 import { copy } from "@/content/copy";
 
+/** Rendered objects, one per area, in public/art. Lit and coloured as a set. */
+const ART: Record<string, string> = {
+  "data-and-ai": "/art/data.webp",
+  "clinical-data-and-standards": "/art/clinical.webp",
+  "technology-strategy": "/art/arch.webp",
+  "digital-transformation": "/art/change.webp",
+};
+
 /**
- * Illustrative expertise areas as compact editorial cards. These are examples
- * of where our experts are asked in, not a practice structure.
+ * Illustrative expertise areas: examples of where our experts are asked in,
+ * not a practice structure. The object says which area before the title is
+ * read; the services are the part worth scanning, so they are set in ink.
  *
- * The card is read in one order: which area, then what we are actually asked
- * for. So the service names are set at reading size in ink, the summary above
- * them is smaller and grey because it is context, and the line diagram that
- * used to sit in the corner is gone. It was ornament competing with the one
- * thing on the card worth scanning.
- *
- * Layout note: at four up the cards become a row subgrid, so the title, the
- * summary, the service list and the closing link each share a track across all
- * four. Titles that run to two lines no longer push everything beneath them out
- * of step. Below that breakpoint the cards stay a flex column and the link is
- * pushed to the foot, so the bottoms still line up.
+ * At four up the cards are a row subgrid, so titles, summaries and lists each
+ * start on one line across the set.
  */
 export function ExpertiseAreas() {
   return (
@@ -31,57 +31,46 @@ export function ExpertiseAreas() {
           lead={copy.home.expertise.lead}
         />
 
-        <Stagger className="no-scrollbar mt-14 grid grid-cols-1 gap-4 max-sm:-mx-5 max-sm:flex max-sm:scroll-px-5 max-sm:snap-x max-sm:snap-mandatory max-sm:gap-3 max-sm:overflow-x-auto max-sm:px-5 max-sm:pb-3 sm:grid-cols-2 md:mt-16 xl:grid-cols-4 xl:grid-rows-[auto_auto_auto_1fr] xl:gap-y-0">
-          {expertiseAreas.map((area, i) => (
-              <StaggerItem
-                key={area.slug}
-                className="max-sm:w-[82%] max-sm:shrink-0 max-sm:snap-start xl:row-span-4 xl:grid xl:grid-rows-subgrid"
-              >
-                <div
-                  className="group relative flex h-full flex-col p-6 md:p-7 card card-lift  xl:row-span-4 xl:grid xl:grid-rows-subgrid"
-                >
-                  {/* 1. the mark, and the index beside it. One row, so the
-                      four cards keep the same number of subgrid tracks they
-                      had before the mark existed. */}
-                  <div className="flex items-start justify-between gap-4">
-                    <Orb
-                      {...ORB_COLOURS[i % ORB_COLOURS.length]}
-                      delay={i * 1.4}
-                      className="w-11 shrink-0 transition-transform duration-700 group-hover:scale-[1.07] md:w-12"
+        <Stagger className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 md:mt-10 xl:grid-cols-4 xl:grid-rows-[auto_auto_auto_1fr] xl:gap-x-4 xl:gap-y-0">
+          {expertiseAreas.map((area) => (
+            <StaggerItem
+              key={area.slug}
+              as="article"
+              className="group stage grid grid-cols-[6.5rem_1fr] rounded-3xl p-3 sm:flex sm:flex-col xl:row-span-4 xl:grid xl:grid-cols-1 xl:grid-rows-subgrid"
+            >
+              <div className="flex items-center justify-center max-sm:row-span-2 sm:pt-2 sm:pb-1">
+                <Image
+                  src={ART[area.slug]}
+                  alt=""
+                  width={480}
+                  height={480}
+                  sizes="(min-width: 640px) 184px, 104px"
+                  className="w-26 transition-transform duration-700 [transition-timing-function:var(--ease-out-expo)] group-hover:-translate-y-1.5 group-hover:scale-[1.05] sm:w-46"
+                />
+              </div>
+
+              <h3 className="self-end px-3 text-xl leading-[1.15] font-semibold tracking-[-0.024em] text-ink sm:self-auto">
+                {area.name}
+              </h3>
+              <p className="mt-1.5 px-3 pb-3 sm:pb-5 text-sm leading-normal text-ink-400">
+                {area.promise}
+              </p>
+
+              <ul className="flex flex-col gap-2.5 rounded-2xl bg-white p-4 max-sm:col-span-2 sm:mt-auto xl:mt-0">
+                {area.services.map((service) => (
+                  <li
+                    key={service.slug}
+                    className="flex gap-2.5 text-sm leading-snug font-medium tracking-[-0.008em] text-ink"
+                  >
+                    <span
+                      className="mt-[0.45em] size-1.5 shrink-0 rounded-full bg-azure"
+                      aria-hidden="true"
                     />
-                    <span className="eyebrow tnum text-ink-200">
-                      {area.index}
-                    </span>
-                  </div>
-
-                  {/* 2. name */}
-                  <h3 className="mt-6 text-xl font-semibold leading-[1.15] tracking-[-0.024em] text-ink transition-colors duration-500 group-hover:text-brand md:text-2xl xl:text-xl">
-                    {area.name}
-                  </h3>
-
-                  {/* 3. summary. Context for the list, so it is set below it
-                      in size and weight rather than beside it. */}
-                  <p className="mt-3 max-w-[32ch] text-sm leading-relaxed text-ink-400">
-                    {area.promise}
-                  </p>
-
-                  {/* 4. representative service lines. They used to sit above
-                      a link into a page of their own; with one page there is
-                      nowhere to go, so the list runs to the foot of the card
-                      and the subgrid closes on it. */}
-                  <ul className="rule mt-6 flex flex-col pt-4">
-                    {area.services.map((service) => (
-                      <li
-                        key={service.slug}
-                        className="border-b border-ink/[0.07] py-3 text-base font-medium leading-snug tracking-[-0.006em] text-ink transition-colors duration-500 last:border-0 group-hover:text-brand"
-                      >
-                        {service.name}
-                      </li>
-                    ))}
-                  </ul>
-
-                </div>
-              </StaggerItem>
+                    {service.name}
+                  </li>
+                ))}
+              </ul>
+            </StaggerItem>
           ))}
         </Stagger>
       </div>

@@ -27,12 +27,12 @@ export function PerspectivesTeaser() {
           lead={copy.home.perspectives.lead}
         />
 
-        <Stagger className="mt-14 grid grid-cols-1 gap-4 md:mt-16 md:gap-5 md:grid-cols-3">
+        <Stagger className="mt-8 grid grid-cols-1 gap-3 md:mt-10 md:grid-cols-3 md:gap-4">
           {featuredPerspectives.map((piece) => (
             <StaggerItem key={piece.slug}>
               <a
                 href={requestLink(piece.title)}
-                className="group flex h-full flex-col p-7 md:p-8 card card-lift"
+                className="group flex h-full flex-col rounded-3xl bg-paper-2 p-6 transition-colors duration-500 hover:bg-brand-soft md:p-7"
               >
                 <div className="flex items-baseline justify-between gap-4">
                   <span className="eyebrow text-brand">{piece.category}</span>
@@ -41,15 +41,15 @@ export function PerspectivesTeaser() {
                   </span>
                 </div>
 
-                <h3 className="mt-7 text-lg leading-[1.16] tracking-[-0.028em] text-ink transition-colors duration-500 group-hover:text-brand md:text-xl">
+                <h3 className="mt-5 text-lg leading-[1.16] font-semibold tracking-[-0.028em] text-ink transition-colors duration-500 group-hover:text-brand md:text-xl">
                   {piece.title}
                 </h3>
 
-                <p className="mt-4 text-sm leading-relaxed text-ink-400">
+                <p className="mt-3 text-sm leading-normal text-ink-400">
                   {piece.standfirst}
                 </p>
 
-                <div className="mt-auto flex items-end justify-between gap-4 pt-8">
+                <div className="mt-auto flex items-end justify-between gap-4 pt-6">
                   <div>
                     <p className="text-xs font-medium text-ink-600">
                       {piece.author}

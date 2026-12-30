@@ -21,32 +21,32 @@ export function EventTeaser() {
   const event = copy.home.event;
 
   return (
-    <section id="event" className="section-sm">
+    <section id="event" className="section pt-0">
       <div className="shell">
-        <div className="grid grid-cols-1 items-center gap-10 md:gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-20">
-          <Reveal>
-            <p className="eyebrow text-ink-300">{event.eyebrow}</p>
+        <div className="grid grid-cols-1 overflow-hidden rounded-3xl bg-paper-2 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <Reveal className="p-6 sm:p-10">
+            <p className="eyebrow text-brand">{event.eyebrow}</p>
 
-            <h2 className="mt-6 max-w-[18ch] text-display-sm leading-[1.07] text-ink">
+            <h2 className="mt-4 max-w-[18ch] text-display-sm leading-[1.07] text-ink">
               <Accent text={event.title} />
             </h2>
 
-            <p className="mt-6 max-w-[48ch] text-base leading-relaxed text-ink-400">
+            <p className="mt-4 max-w-[48ch] text-base leading-normal text-ink-400">
               {event.lead}
             </p>
 
-            <ul className="mt-8 flex flex-wrap gap-2">
+            <ul className="mt-5 flex flex-wrap gap-2">
               {event.facts.map((fact) => (
                 <li
                   key={fact}
-                  className="rounded-full border border-ink/12 px-3.5 py-1.5 text-xs font-medium text-ink-600"
+                  className="rounded-full bg-white px-3.5 py-1.5 text-xs font-medium text-ink-600"
                 >
                   {fact}
                 </li>
               ))}
             </ul>
 
-            <div className="mt-9">
+            <div className="mt-6">
               <Button
                 href={event.href}
                 withArrow
@@ -58,17 +58,17 @@ export function EventTeaser() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.08}>
-            <div className="relative aspect-[16/11] overflow-hidden rounded-xl border border-ink/10">
+          <div className="max-lg:order-first">
+            <div className="relative h-full min-h-56 sm:min-h-72">
               <Image
                 src="/events/the-human-signal-eze.jpg"
                 alt={event.imageAlt}
                 fill
-                sizes="(min-width: 1024px) 52vw, 100vw"
+                sizes="(min-width: 1024px) 58vw, 100vw"
                 className="object-cover"
               />
             </div>
-          </Reveal>
+          </div>
         </div>
       </div>
     </section>

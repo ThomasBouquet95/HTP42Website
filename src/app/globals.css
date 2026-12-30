@@ -2,13 +2,13 @@
 
 /* ==========================================================================
    HTP42 — Design System
-   A restrained editorial system: ink navy + warm paper + a single blue accent.
+   A restrained editorial system: ink navy + white paper + a single blue accent.
    ========================================================================== */
 
 @theme {
-  /* ---- Neutrals: warm paper, cool ink -------------------------------- */
-  --color-paper: #fcfbf9;
-  --color-paper-2: #f6f4f0;
+  /* ---- Neutrals: white paper, cool ink -------------------------------- */
+  --color-paper: #ffffff;
+  --color-paper-2: #f3f7fd;
 
   --color-ink: #0a0f1c;
   --color-ink-900: #0e1524;
@@ -20,12 +20,8 @@
   --color-ink-200: #9aa1b2;
 
   /* ---- Rules ---------------------------------------------------------
-   * Every hairline on the site is this colour. It is named rather than
-   * written as ink/10 at each call site because the page is now framed by a
-   * continuous lattice of them, and a lattice only reads as one object if
-   * every line in it is the same weight and the same value. */
-  --color-line: #e4e1db;
-  --color-line-strong: #d6d2cb;
+   * Every hairline on the site is this colour. */
+  --color-line: #e1e8f2;
 
   /* ---- Accent: one blue, used sparingly ------------------------------ */
   --color-brand: #1450c8;
@@ -81,7 +77,7 @@
    * step. The hero keeps the most, because it is the one true statement on
    * the site; section heads lose the most, because there are eight of them. */
   --text-display-sm: clamp(1.65rem, 1.15rem + 1.7vw, 2.35rem);
-  --text-display: clamp(2.1rem, 1.3rem + 2.8vw, 3.5rem);
+  --text-display: clamp(2rem, 1.35rem + 2.1vw, 3.1rem);
   --text-display-lg: clamp(2.4rem, 1.2rem + 4vw, 4.1rem);
   --text-display-xl: clamp(2.7rem, 1.1rem + 5vw, 4.6rem);
 
@@ -203,18 +199,14 @@
   }
 }
 
-/* Vertical rhythm for full sections.
- *
- * It used to cap at 9.5rem, which put 244px of nothing between every pair of
- * sections and made padding alone 14% of an eleven thousand pixel page. The
- * cards carry their own edges now, so the space between sections no longer
- * has to do the separating on its own. */
+/* Vertical rhythm for full sections. Two of these meet at every seam, so the
+ * gap a reader sees is twice the value: about 106px at 1440, 72px on a phone. */
 @utility section {
-  padding-block: clamp(3rem, 2.25rem + 4vw, 7rem);
+  padding-block: clamp(2.25rem, 1.6rem + 1.9vw, 3.375rem);
 }
 
 @utility section-sm {
-  padding-block: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+  padding-block: clamp(2rem, 1.5rem + 1.8vw, 3rem);
 }
 
 /* ==========================================================================
@@ -265,49 +257,32 @@
    Surface + ornament
    ========================================================================== */
 
-/* The card surface.
- *
- * A card used to be a 1px ink/10 border and a flat shadow, which at this
- * scale reads as a box drawn around some text. The surface here is the one
- * both ElevenLabs and Attio use, and it is worth saying why it works: the
- * edge is a half pixel ring in the shadow rather than a border, so it does
- * not take part in layout and never doubles up where two cards meet; and the
- * shadow underneath it is two stops, one tight and one wide, so the card
- * looks like it is resting on the page rather than floating over it.
- *
- * White on warm paper, not paper on paper. The fill is what makes it a
- * surface; the ring only draws its edge.
- */
-@utility card {
-  background-color: #ffffff;
-  border-radius: 0.875rem;
-  box-shadow:
-    0 0 0 0.5px color-mix(in oklab, var(--color-ink) 14%, transparent),
-    0 1px 1px color-mix(in oklab, var(--color-ink) 4%, transparent),
-    0 4px 10px -6px color-mix(in oklab, var(--color-ink) 10%, transparent);
-  transition:
-    box-shadow 500ms var(--ease-out-expo),
-    transform 500ms var(--ease-out-expo);
+/* The lit blue ground the rendered art stands on. White panels go on top of
+   it, so the art and the copy never share a surface. */
+@utility stage {
+  background-image: linear-gradient(180deg, #dfebff 0%, #edf4ff 55%, #f3f7fd 100%);
 }
 
-/* Lift on hover. Separate from `card` so a card that is not interactive does
-   not advertise that it is. */
-@utility card-lift {
-  &:hover {
-    box-shadow:
-      0 0 0 0.5px color-mix(in oklab, var(--color-ink) 20%, transparent),
-      0 2px 3px color-mix(in oklab, var(--color-ink) 5%, transparent),
-      0 16px 32px -14px color-mix(in oklab, var(--color-ink) 22%, transparent);
-    transform: translateY(-2px);
+/* The point of light that runs from the firm out to the chosen offering. */
+@keyframes line-pulse {
+  0% {
+    left: 50%;
+    opacity: 0;
+  }
+  15%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    left: var(--to);
+    opacity: 0;
   }
 }
-
-/* A tinted recess for a group of cards to sit in, the way ElevenLabs frames
-   a cluster of white panels. Slightly darker than the page, no edge of its
-   own: the cards inside provide all the edges the eye needs. */
-@utility well {
-  background-color: var(--color-paper-2);
-  border-radius: 1.25rem;
+@utility line-pulse {
+  translate: -50% -50%;
+  opacity: 0;
+  box-shadow: 0 0 0 5px rgba(30, 145, 249, 0.2);
+  animation: line-pulse 2.4s var(--ease-in-out-quint) infinite;
 }
 
 /* Hairline rules that read as grid, not as borders */
@@ -323,56 +298,6 @@
   border-color: color-mix(in oklab, white 14%, transparent);
 }
 
-/* The sphere drawn by components/ui/Orb.tsx. The layers are here rather than
-   inline because four stacked gradients in a style attribute is unreadable,
-   and because the keyframes have to live in a stylesheet anyway. */
-@utility orb {
-  position: relative;
-  display: block;
-  aspect-ratio: 1;
-  border-radius: 9999px;
-  background:
-    radial-gradient(
-      circle at 26% 20%,
-      color-mix(in oklab, var(--orb-from) 85%, white) 0%,
-      var(--orb-from) 24%,
-      var(--orb-to) 78%
-    );
-  box-shadow:
-    inset -6px -8px 18px -8px color-mix(in oklab, var(--orb-to) 80%, black),
-    inset 4px 5px 14px -6px color-mix(in oklab, var(--orb-from) 60%, white),
-    0 6px 16px -8px color-mix(in oklab, var(--orb-to) 60%, transparent);
-  animation: orb-drift 14s var(--ease-in-out-quint) infinite;
-
-  /* The catchlight. Separate from the body so it can move on its own. */
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: radial-gradient(
-      circle at 30% 24%,
-      rgba(255, 255, 255, 0.55) 0%,
-      rgba(255, 255, 255, 0.12) 18%,
-      transparent 42%
-    );
-    animation: inherit;
-    animation-direction: alternate;
-  }
-}
-
-@keyframes orb-drift {
-  0%,
-  100% {
-    background-position: 0% 0%;
-    filter: saturate(1);
-  }
-  50% {
-    background-position: 14% 10%;
-    filter: saturate(1.1);
-  }
-}
-
 /* Very fine paper grain — adds tactility without noise */
 @utility grain {
   position: relative;
@@ -386,15 +311,6 @@
     mix-blend-mode: multiply;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
   }
-}
-
-/* The 12-column tick marks used as a background motif */
-@utility grid-ticks {
-  background-image: repeating-linear-gradient(
-    to right,
-    color-mix(in oklab, var(--color-ink) 7%, transparent) 0 1px,
-    transparent 1px calc(100% / 12)
-  );
 }
 
 /* ==========================================================================
@@ -454,54 +370,6 @@
   .group:hover & {
     transform: translateX(0.375rem);
   }
-}
-
-/* Card that lifts and sharpens its edge */
-@utility card-lift {
-  transition:
-    transform 0.5s var(--ease-out-expo),
-    border-color 0.5s var(--ease-out-expo),
-    background-color 0.5s var(--ease-out-expo),
-    box-shadow 0.5s var(--ease-out-expo);
-
-  &:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 1px 2px rgba(10, 15, 28, 0.04),
-      0 12px 32px -12px rgba(10, 15, 28, 0.14);
-  }
-}
-
-/* ==========================================================================
-   Marquee
-   ========================================================================== */
-
-@keyframes marquee-x {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-@utility marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee-x var(--marquee-duration, 42s) linear infinite;
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
-}
-
-@utility marquee-mask {
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 8%,
-    black 92%,
-    transparent
-  );
 }
 
 /* ==========================================================================

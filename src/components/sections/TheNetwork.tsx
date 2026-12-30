@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { PartnerPortrait } from "@/components/ui/PartnerPortrait";
@@ -26,16 +25,14 @@ export function TheNetwork() {
         />
 
         {/* The partners */}
-        <div className="mt-14 md:mt-16">
-          <h3 className="eyebrow border-b border-ink/12 pb-4 text-ink-300">
-            {copy.home.network.partnersHeading}
-          </h3>
-          <Stagger className="grid grid-cols-1 gap-x-8 gap-y-10 pt-9 max-sm:gap-y-0 sm:grid-cols-2 lg:grid-cols-5 lg:grid-rows-[auto_auto_auto_auto] lg:gap-x-6 lg:gap-y-0 xl:gap-x-8">
+        <div className="mt-8 md:mt-10">
+          <h3 className="sr-only">{copy.home.network.partnersHeading}</h3>
+          <Stagger className="grid grid-cols-1 gap-x-8 gap-y-8 max-sm:gap-y-0 sm:grid-cols-2 lg:grid-cols-5 lg:grid-rows-[auto_auto_auto_auto] lg:gap-x-6 lg:gap-y-0 xl:gap-x-8">
             {leadership.map((person) => (
               <StaggerItem
                 key={person.name}
                 as="article"
-                className="group grid content-start max-sm:grid-cols-[5.5rem_1fr] max-sm:items-start max-sm:gap-x-5 max-sm:border-t max-sm:border-ink/10 max-sm:py-6 max-sm:first:border-t-0 max-sm:first:pt-0 lg:row-span-4 lg:grid-rows-subgrid"
+                className="group grid content-start max-sm:grid-cols-[5.5rem_1fr] max-sm:items-start max-sm:gap-x-5 max-sm:border-t max-sm:border-ink/10 max-sm:py-5 max-sm:first:border-t-0 max-sm:first:pt-0 lg:row-span-4 lg:grid-rows-subgrid"
               >
                 <div className="max-sm:row-span-3">
                   <PartnerPortrait
@@ -44,13 +41,13 @@ export function TheNetwork() {
                     sizes="(min-width: 1024px) 18vw, (min-width: 640px) 44vw, 5.5rem"
                   />
                 </div>
-                <h4 className="mt-5 text-lg tracking-[-0.024em] text-ink transition-colors duration-500 group-hover:text-brand max-sm:mt-0">
+                <h4 className="mt-4 text-lg font-semibold tracking-[-0.024em] text-ink transition-colors duration-500 group-hover:text-brand max-sm:mt-0">
                   {person.name}
                 </h4>
-                <p className="mt-1.5 text-xs font-medium tracking-[-0.006em] text-brand">
+                <p className="mt-1 text-xs font-medium tracking-[-0.006em] text-brand">
                   {person.role}
                 </p>
-                <p className="mt-3 max-w-[40ch] text-sm leading-relaxed text-ink-400 max-sm:col-span-2 max-sm:mt-4">
+                <p className="mt-2 max-w-[40ch] text-sm leading-normal text-ink-400 ">
                   {person.note}
                 </p>
               </StaggerItem>
@@ -59,33 +56,29 @@ export function TheNetwork() {
         </div>
 
         {/* Why the model works, from three sides */}
-        <div className="mt-16 md:mt-20">
-          <Reveal>
-            <h3 className="eyebrow border-b border-ink/12 pb-4 text-ink-300">
+        <div className="mt-12 md:mt-16">
+          <Reveal className="grid items-center gap-x-12 gap-y-3 lg:grid-cols-12">
+            <h3 className="text-2xl font-semibold tracking-[-0.026em] text-ink md:text-3xl lg:col-span-5">
               {copy.home.network.threeSidesHeading}
             </h3>
-          </Reveal>
-          <Reveal delay={0.06}>
-            <p className="body-copy max-w-[62ch] pt-7">
+            <p className="text-base leading-normal text-ink-400 lg:col-span-7">
               {copy.home.network.threeSidesLead}
             </p>
           </Reveal>
 
-          <div className="mt-9">
+          <Reveal delay={0.06} className="mt-6">
             <ThreeSides />
-          </div>
+          </Reveal>
         </div>
 
         {/* What the three sides add up to */}
-        <Reveal delay={0.1}>
-          <div className="rule mt-14 flex flex-col gap-8 pt-8 lg:flex-row lg:items-end lg:justify-between">
-            <p className="max-w-[52ch] text-statement leading-[1.32] tracking-[-0.022em] text-ink">
-              {networkEffect}
-            </p>
-            <p className="shrink-0 text-statement leading-[1.32] tracking-[-0.022em] text-brand">
-              {EXPERT_COUNT}+ experts
-            </p>
-          </div>
+        <Reveal className="mt-7 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+          <p className="max-w-[60ch] text-xl leading-snug font-medium tracking-[-0.022em] text-ink">
+            {networkEffect}
+          </p>
+          <p className="shrink-0 text-xl leading-snug font-medium tracking-[-0.022em] text-brand">
+            {EXPERT_COUNT}+ experts
+          </p>
         </Reveal>
       </div>
     </section>

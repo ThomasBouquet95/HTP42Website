@@ -13,7 +13,7 @@ export function ProofPoints() {
       />
       <div className="shell section-sm relative">
         <Reveal>
-          <div className="flex flex-col gap-4 md:flex-row md:items-baseline md:justify-between">
+          <div className="flex flex-col items-start gap-3 md:flex-row md:items-center md:justify-between">
             <Eyebrow onDark>By the numbers</Eyebrow>
             <p className="max-w-md text-sm leading-relaxed text-white/55">
               Every expert vetted before onboarding, and reviewed on every
@@ -22,17 +22,17 @@ export function ProofPoints() {
           </div>
         </Reveal>
 
-        <Stagger className="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 sm:gap-x-10 sm:gap-y-12 lg:grid-cols-4">
+        <Stagger className="mt-7 grid grid-cols-2 gap-x-6 gap-y-7 sm:gap-x-10 lg:grid-cols-4">
           {proofPoints.map((point) => (
             <StaggerItem key={point.label}>
-              <div className="rule-on-dark pt-6">
+              <div className="rule-on-dark pt-5">
                 <p className="text-figure-lg leading-none font-medium tracking-[-0.04em] text-white">
                   <Counter value={point.value} suffix={point.suffix} />
                 </p>
-                <p className="mt-5 text-base font-medium tracking-[-0.01em] text-azure">
+                <p className="mt-3 text-base font-medium tracking-[-0.01em] text-azure">
                   {point.label}
                 </p>
-                <p className="mt-2.5 max-w-[26ch] text-xs leading-relaxed text-white/55">
+                <p className="mt-1.5 max-w-[34ch] text-xs leading-relaxed text-white/55">
                   {point.note}
                 </p>
               </div>

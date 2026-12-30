@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
 import { Eyebrow } from "./Eyebrow";
 import { Accent, isCopy } from "@/components/ui/Accent";
-import { Reveal, DrawRule } from "@/components/motion/Reveal";
+import { Reveal } from "@/components/motion/Reveal";
 
 /**
- * The site's canonical section opener: a drawn rule, an indexed eyebrow, a
- * large headline on the left and the lead paragraph set on the right at a
- * comfortable measure. Repeating this exactly is what makes the site read as
+ * The site's canonical section opener: an indexed label, a large
+ * headline on the left and the lead paragraph on the right, both sitting on
+ * the same baseline. Repeating this exactly is what makes the site read as
  * one system rather than a stack of blocks.
  */
 export function SectionHeader({
@@ -65,8 +65,7 @@ export function SectionHeader({
 
   return (
     <div className={className}>
-      <DrawRule onDark={onDark} />
-      <div className="grid grid-cols-1 gap-x-12 gap-y-7 pt-7 lg:grid-cols-12 lg:pt-9">
+      <div className="grid grid-cols-1 items-end gap-x-12 gap-y-4 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <Reveal>
             <Eyebrow index={index} onDark={onDark}>
@@ -75,7 +74,7 @@ export function SectionHeader({
           </Reveal>
           <Reveal delay={0.06}>
             <h2
-              className={`mt-6 max-w-[22ch] text-display-sm md:text-display ${
+              className={`mt-4 max-w-[24ch] text-display-sm md:text-display ${
                 onDark ? "text-white" : "text-ink"
               }`}
             >
@@ -84,7 +83,7 @@ export function SectionHeader({
           </Reveal>
         </div>
         {(lead || aside) && (
-          <div className="lg:col-span-5 lg:pt-2">
+          <div className="lg:col-span-5 lg:pb-1">
             {lead && (
               <Reveal delay={0.12}>
                 <p className={`lead ${onDark ? "text-white/60" : ""}`}>

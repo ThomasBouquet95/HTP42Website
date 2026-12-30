@@ -72,24 +72,6 @@ export const proofPoints = [
   },
 ] as const;
 
-/** Signals used in the hero marquee and capability strips. */
-export const capabilityKeywords = [
-  "Clinical Data Management",
-  "EU AI Act Readiness",
-  "OpenStudyBuilder",
-  "CDISC · SDTM · ADaM",
-  "Target Operating Model",
-  "USDM 4.0 · DDF",
-  "Secondary Use & RWD",
-  "GenAI Operations",
-  "Statistical Computing",
-  "Data Governance",
-  "Cloud Architecture",
-  "Knowledge Graphs",
-  "Metadata Repositories",
-  "Responsible AI",
-] as const;
-
 /**
  * Named clients for the logo strip. `logo` points at a file under
  * public/logos/ when the real asset is available; until then the wordmark is

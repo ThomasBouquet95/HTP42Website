@@ -1,4 +1,4 @@
-import { site, proofPoints, nav, clients, capabilityKeywords } from "@/content/site";
+import { site, proofPoints, nav, clients } from "@/content/site";
 import { offerings } from "@/content/offerings";
 import { expertiseAreas } from "@/content/expertise";
 import { EXPERT_COUNT, leadership } from "@/content/network";
@@ -26,7 +26,6 @@ export const contentDefaults = {
   nav,
   proofPoints,
   clients,
-  capabilityKeywords,
   offerings,
   expertiseAreas,
   expertCount: EXPERT_COUNT,
@@ -73,7 +72,6 @@ const LABELS: Record<string, string> = {
   nav: "Navigation",
   proofPoints: "Numbers band",
   clients: "Client list",
-  capabilityKeywords: "Capability marquee",
   offerings: "How we work with you",
   expertiseAreas: "Expertise areas",
   expertCount: "Expert count",

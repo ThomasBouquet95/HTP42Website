@@ -67,11 +67,7 @@ export function Header() {
   // Transparent over the dark hero, then frosted once the page moves: paper
   // over a light body, ink over a dark one.
   //
-  // A permanently dark bar over a paper page is the single thing that made
-  // this site look like a template. Both of the sites it is meant to sit
-  // beside have a white header, and for a good reason: the bar should be the
-  // quietest thing on the screen, and a band of near black across the top of
-  // a warm white page is the loudest.
+  // The bar should be the quietest thing on the screen.
   const onDarkPage = DARK_ROUTES.some(
     (r) => pathname === r || pathname.startsWith(`${r}/`),
   );
@@ -93,7 +89,7 @@ export function Header() {
           !frosted
             ? "border-b border-transparent bg-transparent"
             : light
-              ? "border-b border-line bg-paper/92 backdrop-blur-xl backdrop-saturate-150"
+              ? "border-b border-line bg-paper/95 backdrop-blur-xl backdrop-saturate-150"
               : "border-b border-white/10 bg-ink/70 backdrop-blur-xl backdrop-saturate-150"
         }`}
       >
