@@ -1,6 +1,13 @@
 import Script from "next/script";
 import { createElement } from "react";
 
+/** The widget's own wording, which otherwise opens with "Need help?". It says
+ * AI, because the voice that answers is not one of our people. */
+const TEXT = {
+  main_label: "Want to learn more?",
+  start_call: "Talk to our AI expert",
+};
+
 /**
  * The OpenStudyBuilder assistant: an ElevenLabs conversational agent, embedded
  * as a custom element at the foot of the OpenStudyBuilder page.
@@ -19,6 +26,9 @@ export default function OsbChatbot() {
     <>
       {createElement("elevenlabs-convai", {
         "agent-id": "agent_2501mb33bdfde0cvmspadxxj04tx",
+        "text-contents": JSON.stringify(TEXT),
+        "avatar-orb-color-1": "#1450c8",
+        "avatar-orb-color-2": "#8ecbff",
       })}
       <Script
         src="https://unpkg.com/@elevenlabs/convai-widget-embed"

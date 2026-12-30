@@ -2,35 +2,52 @@ import { clients } from "@/content/site";
 import { copy } from "@/content/copy";
 
 /**
- * The client names: one still row, evenly spread, nothing round them. All nine
- * fit across a desktop, so nothing scrolls or is cut off; narrower screens
- * wrap. A real logo is used where public/logos/ has one, and the name is set
- * in type until then.
+ * The client names, in a slow continuous rotation that fades at both edges and
+ * pauses under the cursor. The set is rendered twice and moved by half its
+ * width, so the loop has no seam; the copy is hidden from assistive
+ * technology. Under reduced motion the names stand still and wrap.
+ *
+ * A real logo is used where public/logos/ has one, and the name is set in type
+ * until then.
  */
 export function ClientStrip() {
+  const run = (duplicate: boolean) => (
+    <ul
+      className={`flex shrink-0 items-center gap-x-12 pr-12 md:gap-x-18 md:pr-18 motion-reduce:shrink motion-reduce:flex-wrap motion-reduce:gap-y-3 ${
+        duplicate ? "motion-reduce:hidden" : ""
+      }`}
+      aria-hidden={duplicate || undefined}
+    >
+      {clients.map((client) => (
+        <li key={client.name} className="flex shrink-0 items-center">
+          {client.logo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={client.logo}
+              alt={duplicate ? "" : client.name}
+              className="h-6 w-auto object-contain opacity-80 brightness-0 invert md:h-7"
+            />
+          ) : (
+            <span className="text-lg leading-tight font-semibold tracking-[-0.022em] whitespace-nowrap text-white/85 md:text-[1.375rem]">
+              {client.name}
+            </span>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+
   return (
     <div>
       <h2 className="text-sm text-white/55">
         {copy.home.positioning.clientsHeading}
       </h2>
-      <ul className="mt-4 flex flex-wrap items-center gap-x-7 gap-y-3 lg:justify-between lg:gap-x-4">
-        {clients.map((client) => (
-          <li key={client.name} className="flex items-center">
-            {client.logo ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={client.logo}
-                alt={client.name}
-                className="h-6 w-auto object-contain opacity-80 brightness-0 invert md:h-7"
-              />
-            ) : (
-              <span className="text-base leading-none font-semibold tracking-[-0.022em] whitespace-nowrap text-white/85 lg:text-lg xl:text-[1.3125rem]">
-                {client.name}
-              </span>
-            )}
-          </li>
-        ))}
-      </ul>
+      <div className="marquee mt-5 overflow-hidden">
+        <div className="marquee-track">
+          {run(false)}
+          {run(true)}
+        </div>
+      </div>
     </div>
   );
 }

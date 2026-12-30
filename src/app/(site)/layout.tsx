@@ -1,5 +1,6 @@
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { BackToTop } from "@/components/BackToTop";
 
 /**
  * The public site's chrome. It sits in a route group so the editor under
@@ -17,6 +18,7 @@ export default function SiteLayout({
       <Header />
       <main id="main">{children}</main>
       <Footer />
+      <BackToTop />
     </>
   );
 }

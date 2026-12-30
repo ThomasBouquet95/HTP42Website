@@ -37,8 +37,8 @@ export function Offerings() {
           lead={copy.home.offerings.lead}
         />
 
-        <Reveal className="mt-8 md:mt-10">
-          <div className="stage rounded-3xl px-3 pt-7 pb-3 sm:px-5 sm:pb-5 md:pt-9">
+        <Reveal className="mt-10 md:mt-14">
+          <div className="stage rounded-3xl px-3 pt-8 pb-3 sm:px-6 sm:pb-6 md:pt-14">
             <div
               role="tablist"
               aria-label={copy.home.offerings.eyebrow}
@@ -84,9 +84,10 @@ export function Offerings() {
                       <Image
                         src={SCENES[offering.slug]}
                         alt=""
-                        width={640}
-                        height={640}
-                        sizes="(min-width: 1220px) 256px, 21vw"
+                        width={1200}
+                        height={1200}
+                        quality={92}
+                        sizes="(min-width: 1220px) 360px, 34vw"
                         className="w-[96%] -translate-y-[5%] transition-transform duration-700 [transition-timing-function:var(--ease-out-expo)] group-hover:scale-[1.04]"
                       />
                     </span>
@@ -100,7 +101,7 @@ export function Offerings() {
                       {offering.name}
                     </span>
                     <span
-                      className={`mt-3 max-w-[18ch] text-xs leading-snug font-medium tracking-[-0.01em] transition-colors duration-500 sm:max-w-none sm:text-base ${
+                      className={`mt-4 max-w-[18ch] text-xs leading-snug font-medium tracking-[-0.01em] transition-colors duration-500 sm:max-w-none sm:text-base ${
                         on ? "text-brand" : "text-ink-400"
                       }`}
                     >
@@ -111,33 +112,27 @@ export function Offerings() {
               })}
             </div>
 
-            <div className="mt-6 grid">
+            <div className="mt-8 grid md:mt-12">
               {offerings.map((offering, i) => (
                 <div
                   key={offering.slug}
                   {...panel(i)}
-                  className={`grid grid-rows-[auto_1fr] gap-5 rounded-2xl bg-white p-4 transition-opacity duration-500 [grid-area:1/1] sm:p-6 ${
+                  className={`grid grid-rows-[auto_1fr] gap-6 rounded-2xl bg-white p-4 transition-opacity duration-500 [grid-area:1/1] sm:p-8 ${
                     active === i
                       ? "opacity-100"
                       : "invisible opacity-0 max-lg:hidden"
                   }`}
                 >
                   <h3 className="sr-only">{offering.name}</h3>
-                  <p className="max-w-[92ch] text-base leading-normal tracking-[-0.01em] text-ink">
+                  <p className="max-w-[92ch] text-base leading-relaxed tracking-[-0.01em] text-ink">
                     {offering.body}
                   </p>
 
-                  <dl
-                    className={`grid gap-3 ${
-                      offering.points.some((p) => p.partners)
-                        ? "lg:grid-cols-[1fr_1fr_1.45fr]"
-                        : "lg:grid-cols-3"
-                    }`}
-                  >
+                  <dl className="grid gap-3 lg:grid-cols-3 lg:gap-4">
                     {offering.points.map((point) => (
                       <div
                         key={point.label}
-                        className={`rounded-xl p-4 sm:p-5 ${
+                        className={`rounded-2xl p-5 sm:p-6 ${
                           /* The one point about companies other than HTP42 is
                              the one drawn in navy. */
                           point.partners ? "bg-ink-900" : "bg-paper-2"
@@ -151,7 +146,7 @@ export function Offerings() {
                           {point.label}
                         </dt>
                         <dd
-                          className={`mt-1.5 text-sm leading-normal ${
+                          className={`mt-2.5 text-sm leading-relaxed ${
                             point.partners ? "text-white/75" : "text-ink-400"
                           }`}
                         >

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import OsbChatbot from "@/components/OsbChatbot";
 import styles from "./osb.module.css";
 
@@ -49,6 +50,21 @@ export const metadata: Metadata = {
   description:
     "HTP42 operates the OpenStudyBuilder Community Sandbox and deploys dedicated and production OpenStudyBuilder environments for sponsors.",
 };
+
+/** The hero's five ways in. `art` names a file in public/art. */
+const actions: {
+  label: string;
+  href: string;
+  art: string;
+  tone?: "tileLead" | "tileBlue";
+  external?: boolean;
+}[] = [
+  { label: "Request Sandbox access", href: LINKS.sandboxRequest, art: "access", tone: "tileLead" },
+  { label: "Go to OSB Sandbox", href: LINKS.sandbox, art: "sandbox", external: true },
+  { label: "Maturity Assessment of your clinical standard", href: LINKS.maturity, art: "maturity", tone: "tileBlue" },
+  { label: "Is your protocol ready for ICH M11?", href: LINKS.protoReady, art: "protocol", tone: "tileBlue", external: true },
+  { label: "Talk to an OSB expert", href: LINKS.talkToExpert, art: "talk" },
+];
 
 const path = [
   {
@@ -178,36 +194,35 @@ export default function OpenStudyBuilderPage() {
             Community Sandbox, and deploys and runs dedicated environments for
             sponsors.
           </p>
-          <div className={styles.actions}>
-            <Link href={LINKS.sandboxRequest} className={styles.primary}>
-              Request Sandbox access
-            </Link>
-            <a
-              href={LINKS.sandbox}
-              className={styles.secondary}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Go to OSB Sandbox
-            </a>
-            {/* The two self serve checks, side by side and in the accent,
-                because they are the actions you can take without asking
-                anyone. The rest of the row is a mailbox or a conversation. */}
-            <Link href={LINKS.maturity} className={styles.accent}>
-              Maturity Assessment of your clinical standard
-            </Link>
-            <a
-              href={LINKS.protoReady}
-              className={styles.accent}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Is your protocol ready for ICH M11?
-            </a>
-            <Link href={LINKS.talkToExpert} className={styles.secondary}>
-              Talk to an OSB expert
-            </Link>
-          </div>
+          {/* Every way in, as one set of tiles. Asking for access leads at
+              full width; the two self serve checks carry the accent. */}
+          <ul className={styles.tiles}>
+            {actions.map(({ label, href, art, tone, external }) => (
+              <li key={label} className={tone === "tileLead" ? styles.tileWide : undefined}>
+                <Link
+                  href={href}
+                  className={`${styles.tile} ${tone ? styles[tone] : ""}`}
+                  {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+                >
+                  <Image
+                    src={`/art/${art}.webp`}
+                    alt=""
+                    width={1000}
+                    height={1000}
+                    quality={92}
+                    sizes="120px"
+                    className={styles.tileArt}
+                  />
+                  <span className={styles.tileLabel}>{label}</span>
+                  {external ? (
+                    <ArrowUpRight className={styles.tileArrow} strokeWidth={1.75} aria-hidden="true" />
+                  ) : (
+                    <ArrowRight className={styles.tileArrow} strokeWidth={1.75} aria-hidden="true" />
+                  )}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <aside className={styles.sandboxCard} aria-label="Community Sandbox at a glance">

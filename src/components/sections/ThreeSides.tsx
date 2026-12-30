@@ -20,7 +20,7 @@ export function ThreeSides() {
   const { active, tab, panel } = useTabs(audiences.length);
 
   return (
-    <div className="stage overflow-hidden rounded-3xl p-3 sm:p-5">
+    <div className="stage overflow-hidden rounded-3xl p-3 sm:p-6">
       <div
         role="tablist"
         aria-label="Why the network works, from three sides"
@@ -44,7 +44,7 @@ export function ThreeSides() {
         ))}
       </div>
 
-      <div className="mt-3 grid sm:mt-4">
+      <div className="mt-3 grid sm:mt-6">
         {audiences.map((audience, i) => (
           <article
             key={audience.index}
@@ -56,30 +56,31 @@ export function ThreeSides() {
             <Image
               src={ART[i]}
               alt=""
-              width={480}
-              height={480}
-              sizes="(min-width: 1024px) 340px, 208px"
-              className={`mx-auto w-52 transition-transform duration-700 [transition-timing-function:var(--ease-out-expo)] lg:w-full lg:max-w-85 ${
+              width={1200}
+              height={1200}
+              quality={92}
+              sizes="(min-width: 1024px) 400px, 240px"
+              className={`mx-auto my-5 w-40 transition-transform duration-700 [transition-timing-function:var(--ease-out-expo)] lg:w-64 ${
                 active === i ? "scale-100" : "scale-90"
               }`}
             />
 
-            <div className="rounded-2xl bg-white p-5 sm:p-8">
+            <div className="rounded-2xl bg-white p-5 sm:p-10">
               <h4 className="max-w-[26ch] text-xl leading-[1.15] font-semibold tracking-[-0.026em] text-ink md:text-2xl">
                 {audience.label}
               </h4>
-              <p className="mt-3 max-w-[68ch] text-base leading-normal text-ink-400">
+              <p className="mt-4 max-w-[64ch] text-base leading-relaxed text-ink-400">
                 {audience.problem}
               </p>
 
-              <h5 className="mt-6 text-sm font-semibold text-brand">
+              <h5 className="mt-8 text-sm font-semibold text-brand">
                 What changes
               </h5>
-              <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
+              <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                 {audience.gains.map((gain) => (
                   <li
                     key={gain}
-                    className="flex gap-3 rounded-xl bg-paper-2 p-4 text-sm leading-snug font-medium text-ink"
+                    className="flex gap-3 rounded-xl bg-paper-2 p-4 text-sm sm:p-5 leading-snug font-medium text-ink"
                   >
                     <span
                       className="grid size-5 shrink-0 place-items-center rounded-full bg-brand text-white"

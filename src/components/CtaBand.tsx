@@ -46,7 +46,7 @@ export function CtaBand({
               <Eyebrow onDark>{eyebrow}</Eyebrow>
             </Reveal>
             <Reveal delay={0.06}>
-              <h2 className="mt-4 max-w-[20ch] text-display-sm text-white md:text-display">
+              <h2 className="mt-6 max-w-[20ch] text-display-sm text-white md:text-display">
                 {title ?? (
                   <>
                     Tell us what you need.
@@ -70,7 +70,7 @@ export function CtaBand({
             </Reveal>
 
             <Reveal delay={0.18}>
-              <div className="mt-6 flex flex-wrap items-center gap-3">
+              <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Button href={primary.href} variant="light" size="lg" withArrow>
                   {primary.label}
                 </Button>
@@ -87,7 +87,7 @@ export function CtaBand({
             </Reveal>
 
             <Reveal delay={0.24}>
-              <ul className="rule-on-dark mt-7 flex flex-wrap gap-x-7 gap-y-3 pt-5">
+              <ul className="rule-on-dark mt-9 flex flex-wrap gap-x-7 gap-y-3 pt-5">
                 {reach().map((item) => (
                   <li key={item.label}>
                     {item.href ? (

@@ -17,6 +17,7 @@
 export const copy = {
   /** Shared labels, used in more than one place. */
   ui: {
+    backToTop: "Back to top",
     skipToContent: "Skip to content",
     startConversation: "Start a conversation",
     seeClientImpact: "See client impact",

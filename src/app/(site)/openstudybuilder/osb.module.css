@@ -117,26 +117,73 @@
 
 .secondary:hover { border-color: var(--osb-muted); }
 
-/* The one filled blue action on this page. Three bordered buttons in a row
-   read as one group and the assessment disappeared into it, so this one is
-   stated in the accent. Azure carries ink rather than white: white on azure
-   is 3.2:1, which this text is too small to get away with, and ink on azure
-   is 6.1:1. */
-.accent {
-  display: inline-block;
-  padding: 0.9rem 1.5rem;
-  border: 1px solid var(--osb-accent);
-  border-radius: 999px;
-  background: var(--osb-accent);
-  color: var(--color-ink);
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color .5s cubic-bezier(.16,1,.3,1),
-    border-color .5s cubic-bezier(.16,1,.3,1);
+/* The hero's actions. One full width tile, then a two by two. */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-.accent:hover {
-  background: #ffffff;
-  border-color: #ffffff;
+.tileWide { grid-column: 1 / -1; }
+
+.tile {
+  display: flex;
+  align-items: center;
+  gap: 1.125rem;
+  height: 100%;
+  min-height: 6rem;
+  padding: 0.875rem 1.25rem;
+  border-radius: 1.25rem;
+  background: var(--osb-surface);
+  box-shadow: inset 0 0 0 1px var(--osb-line);
+  color: var(--osb-text);
+  text-decoration: none;
+  transition: background-color .4s cubic-bezier(.16,1,.3,1),
+    box-shadow .4s cubic-bezier(.16,1,.3,1);
+}
+.tile:hover {
+  background: color-mix(in oklab, var(--osb-surface) 82%, var(--color-azure));
+  box-shadow: inset 0 0 0 1px var(--osb-accent);
+}
+.tileArt {
+  width: 4.25rem;
+  height: auto;
+  flex-shrink: 0;
+  transition: transform .6s cubic-bezier(.16,1,.3,1);
+}
+.tile:hover .tileArt { transform: scale(1.08) translateY(-2px); }
+.tileLabel {
+  flex: 1;
+  min-width: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.tileArrow {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  opacity: 0.6;
+  transition: transform .4s cubic-bezier(.16,1,.3,1), opacity .4s;
+}
+.tile:hover .tileArrow { transform: translateX(3px); opacity: 1; }
+
+.tile.tileLead { background: #ffffff; box-shadow: none; color: var(--color-ink); }
+.tile.tileLead .tileLabel { font-size: 1.25rem; }
+.tile.tileLead:hover { background: var(--color-brand-soft); }
+
+/* A pale blue rather than the azure itself, which the art would sink into. */
+.tile.tileBlue { background: #cfe3ff; box-shadow: none; color: var(--color-ink); }
+.tile.tileBlue:hover { background: #e4efff; }
+
+@media (max-width: 40rem) {
+  .tiles { grid-template-columns: minmax(0, 1fr); gap: 0.625rem; }
+  .tile { min-height: 5.25rem; }
+  .tileArt { width: 3.5rem; }
 }
 
 .sandboxCard {

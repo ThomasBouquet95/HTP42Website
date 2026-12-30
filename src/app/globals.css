@@ -200,13 +200,14 @@
 }
 
 /* Vertical rhythm for full sections. Two of these meet at every seam, so the
- * gap a reader sees is twice the value: about 106px at 1440, 72px on a phone. */
+ * gap a reader sees is twice the value: 160px at 1440, about 96px on a phone.
+ * ElevenLabs, Linear and Stripe measure between 160 and 250 at the same width. */
 @utility section {
-  padding-block: clamp(2.25rem, 1.6rem + 1.9vw, 3.375rem);
+  padding-block: clamp(3rem, 2.25rem + 3.05vw, 5.5rem);
 }
 
 @utility section-sm {
-  padding-block: clamp(2rem, 1.5rem + 1.8vw, 3rem);
+  padding-block: clamp(2.75rem, 2rem + 2.6vw, 4.5rem);
 }
 
 /* ==========================================================================
@@ -256,6 +257,34 @@
 /* ==========================================================================
    Surface + ornament
    ========================================================================== */
+
+/* A seamless horizontal loop: the track holds two copies of its content. */
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@utility marquee {
+  mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+
+  @media (prefers-reduced-motion: reduce) {
+    mask-image: none;
+  }
+}
+@utility marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 42s linear infinite;
+
+  &:hover {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    width: auto;
+    animation: none;
+  }
+}
 
 /* The lit blue ground the rendered art stands on. White panels go on top of
    it, so the art and the copy never share a surface. */

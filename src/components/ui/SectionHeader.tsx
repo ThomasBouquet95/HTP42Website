@@ -65,7 +65,7 @@ export function SectionHeader({
 
   return (
     <div className={className}>
-      <div className="grid grid-cols-1 items-end gap-x-12 gap-y-4 lg:grid-cols-12">
+      <div className="grid grid-cols-1 items-end gap-x-12 gap-y-5 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <Reveal>
             <Eyebrow index={index} onDark={onDark}>
@@ -74,7 +74,7 @@ export function SectionHeader({
           </Reveal>
           <Reveal delay={0.06}>
             <h2
-              className={`mt-4 max-w-[24ch] text-display-sm md:text-display ${
+              className={`mt-6 max-w-[24ch] text-display-sm md:text-display ${
                 onDark ? "text-white" : "text-ink"
               }`}
             >

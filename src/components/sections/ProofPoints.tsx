@@ -22,17 +22,17 @@ export function ProofPoints() {
           </div>
         </Reveal>
 
-        <Stagger className="mt-7 grid grid-cols-2 gap-x-6 gap-y-7 sm:gap-x-10 lg:grid-cols-4">
+        <Stagger className="mt-10 grid grid-cols-2 gap-x-6 gap-y-9 sm:gap-x-10 lg:grid-cols-4">
           {proofPoints.map((point) => (
             <StaggerItem key={point.label}>
-              <div className="rule-on-dark pt-5">
+              <div className="rule-on-dark pt-6">
                 <p className="text-figure-lg leading-none font-medium tracking-[-0.04em] text-white">
                   <Counter value={point.value} suffix={point.suffix} />
                 </p>
-                <p className="mt-3 text-base font-medium tracking-[-0.01em] text-azure">
+                <p className="mt-4 text-base font-medium tracking-[-0.01em] text-azure">
                   {point.label}
                 </p>
-                <p className="mt-1.5 max-w-[34ch] text-xs leading-relaxed text-white/55">
+                <p className="mt-2 max-w-[34ch] text-xs leading-relaxed text-white/55">
                   {point.note}
                 </p>
               </div>

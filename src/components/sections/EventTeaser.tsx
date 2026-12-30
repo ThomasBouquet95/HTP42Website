@@ -24,18 +24,18 @@ export function EventTeaser() {
     <section id="event" className="section pt-0">
       <div className="shell">
         <div className="grid grid-cols-1 overflow-hidden rounded-3xl bg-paper-2 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-          <Reveal className="p-6 sm:p-10">
+          <Reveal className="p-6 sm:p-10 lg:py-16 lg:pl-14">
             <p className="eyebrow text-brand">{event.eyebrow}</p>
 
-            <h2 className="mt-4 max-w-[18ch] text-display-sm leading-[1.07] text-ink">
+            <h2 className="mt-5 max-w-[18ch] text-display-sm leading-[1.07] text-ink">
               <Accent text={event.title} />
             </h2>
 
-            <p className="mt-4 max-w-[48ch] text-base leading-normal text-ink-400">
+            <p className="mt-5 max-w-[48ch] text-base leading-relaxed text-ink-400">
               {event.lead}
             </p>
 
-            <ul className="mt-5 flex flex-wrap gap-2">
+            <ul className="mt-7 flex flex-wrap gap-2">
               {event.facts.map((fact) => (
                 <li
                   key={fact}
@@ -46,7 +46,7 @@ export function EventTeaser() {
               ))}
             </ul>
 
-            <div className="mt-6">
+            <div className="mt-8">
               <Button
                 href={event.href}
                 withArrow

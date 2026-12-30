@@ -67,7 +67,7 @@ export function ClientImpact() {
           lead={copy.home.cases.lead}
         />
 
-        <Stagger className="mt-8 border-t border-line md:mt-10">
+        <Stagger className="mt-10 border-t border-line md:mt-14">
           {caseStudies.map((study) => (
             <StaggerItem key={study.slug}>
               <Row
@@ -107,7 +107,7 @@ function Row({
           onClick={onToggle}
           aria-expanded={open}
           aria-controls={panelId}
-          className="group flex w-full cursor-pointer items-center gap-5 py-5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand md:gap-8"
+          className="group flex w-full cursor-pointer items-center gap-5 py-5 text-left md:py-7 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand md:gap-8"
         >
           {/* From lg the row runs across the page as three columns: what it
               was, what it did, who and how long. Phones get the first alone;
@@ -117,7 +117,7 @@ function Row({
               <span className="text-lg leading-tight font-semibold tracking-[-0.022em] text-ink transition-colors duration-500 group-hover:text-brand">
                 {study.title}
               </span>
-              <span className="mt-1 block text-xs leading-snug text-ink-400">
+              <span className="mt-1.5 block text-xs leading-snug text-ink-400">
                 {study.kicker}
               </span>
             </span>

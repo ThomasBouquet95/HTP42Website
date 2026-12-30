@@ -25,7 +25,7 @@ export function TheNetwork() {
         />
 
         {/* The partners */}
-        <div className="mt-8 md:mt-10">
+        <div className="mt-10 md:mt-14">
           <h3 className="sr-only">{copy.home.network.partnersHeading}</h3>
           <Stagger className="grid grid-cols-1 gap-x-8 gap-y-8 max-sm:gap-y-0 sm:grid-cols-2 lg:grid-cols-5 lg:grid-rows-[auto_auto_auto_auto] lg:gap-x-6 lg:gap-y-0 xl:gap-x-8">
             {leadership.map((person) => (
@@ -41,13 +41,13 @@ export function TheNetwork() {
                     sizes="(min-width: 1024px) 18vw, (min-width: 640px) 44vw, 5.5rem"
                   />
                 </div>
-                <h4 className="mt-4 text-lg font-semibold tracking-[-0.024em] text-ink transition-colors duration-500 group-hover:text-brand max-sm:mt-0">
+                <h4 className="mt-5 text-lg font-semibold tracking-[-0.024em] text-ink transition-colors duration-500 group-hover:text-brand max-sm:mt-0">
                   {person.name}
                 </h4>
                 <p className="mt-1 text-xs font-medium tracking-[-0.006em] text-brand">
                   {person.role}
                 </p>
-                <p className="mt-2 max-w-[40ch] text-sm leading-normal text-ink-400 ">
+                <p className="mt-3 max-w-[40ch] text-sm leading-relaxed text-ink-400 ">
                   {person.note}
                 </p>
               </StaggerItem>
@@ -56,7 +56,7 @@ export function TheNetwork() {
         </div>
 
         {/* Why the model works, from three sides */}
-        <div className="mt-12 md:mt-16">
+        <div className="mt-20 md:mt-28">
           <Reveal className="grid items-center gap-x-12 gap-y-3 lg:grid-cols-12">
             <h3 className="text-2xl font-semibold tracking-[-0.026em] text-ink md:text-3xl lg:col-span-5">
               {copy.home.network.threeSidesHeading}
@@ -66,13 +66,13 @@ export function TheNetwork() {
             </p>
           </Reveal>
 
-          <Reveal delay={0.06} className="mt-6">
+          <Reveal delay={0.06} className="mt-8 md:mt-10">
             <ThreeSides />
           </Reveal>
         </div>
 
         {/* What the three sides add up to */}
-        <Reveal className="mt-7 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+        <Reveal className="mt-10 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
           <p className="max-w-[60ch] text-xl leading-snug font-medium tracking-[-0.022em] text-ink">
             {networkEffect}
           </p>

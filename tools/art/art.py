@@ -18,7 +18,7 @@ def mat(n, hexc, rough=.22, coat=.6, trans=0, metal=0):
 BLUE=mat('blue','#1450c8'); AZ=mat('az','#1e91f9'); WHITE=mat('white','#d3e0f6',.3,.4)
 NAVY=mat('navy','#12264f',.25); PALE=mat('pale','#a9cdfb',.25); GLASS=mat('glass','#bfe0ff',.12,.5,.92)
 
-def fin(o, m, bev=0, seg=6, sub=0):
+def fin(o, m, bev=0, seg=10, sub=0):
     o.data.materials.append(m)
     if bev:
         b=o.modifiers.new('b','BEVEL'); b.width=bev; b.segments=seg; b.limit_method='ANGLE'; b.angle_limit=radians(40)
@@ -31,13 +31,13 @@ def box(sx,sy,sz,loc,m,bev=.1,rot=(0,0,0)):
     o.scale=(sx,sy,sz); bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
     return fin(o,m,bev)
 def cyl(r,h,loc,m,bev=.1,rot=(0,0,0)):
-    bpy.ops.mesh.primitive_cylinder_add(radius=r,depth=h,vertices=128,location=loc,rotation=rot)
+    bpy.ops.mesh.primitive_cylinder_add(radius=r,depth=h,vertices=320,location=loc,rotation=rot)
     return fin(bpy.context.object,m,bev)
 def ball(r,loc,m):
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=r,segments=64,ring_count=32,location=loc)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=r,segments=160,ring_count=80,location=loc)
     return fin(bpy.context.object,m)
 def tube(pts,r,m,cyclic=False):
-    c=bpy.data.curves.new('c','CURVE'); c.dimensions='3D'; c.bevel_depth=r; c.bevel_resolution=10; c.use_fill_caps=True
+    c=bpy.data.curves.new('c','CURVE'); c.dimensions='3D'; c.bevel_depth=r; c.bevel_resolution=24; c.use_fill_caps=True
     s=c.splines.new('POLY'); s.points.add(len(pts)-1); s.use_cyclic_u=cyclic
     for p,q in zip(s.points,pts): p.co=(*q,1)
     s.use_smooth=True
@@ -60,10 +60,10 @@ def spark(R,h,loc,m,rot):
     for i in range(8):
         j=(i+1)%8; bm.faces.new((rim[i],rim[j],f)); bm.faces.new((rim[j],rim[i],k))
     bm.to_mesh(me); bm.free(); o=bpy.data.objects.new('s',me); o.location=loc; o.rotation_euler=rot; sc.collection.objects.link(o)
-    return fin(o,m,0,0,4)
+    return fin(o,m,0,0,5)
 def person(loc,m,s=1.):
     prof=[(0,0),(.46,0),(.54,.05),(.56,.16),(.54,.42),(.46,.68),(.32,.86),(.16,.94),(0,.96)]
-    me=bpy.data.meshes.new('b'); bm=bmesh.new(); N=48; rings=[]
+    me=bpy.data.meshes.new('b'); bm=bmesh.new(); N=72; rings=[]
     for r,z in prof[1:-1]: rings.append([bm.verts.new((r*cos(2*pi*i/N),r*sin(2*pi*i/N),z)) for i in range(N)])
     a=bm.verts.new((0,0,0)); b=bm.verts.new((0,0,.96))
     for i in range(N):
@@ -72,7 +72,7 @@ def person(loc,m,s=1.):
     bm.to_mesh(me); bm.free()
     o=bpy.data.objects.new('b',me); o.location=loc; o.scale=(s,s,s); sc.collection.objects.link(o); fin(o,m,0,0,2)
     ball(.36*s,(loc[0],loc[1],loc[2]+1.3*s),m)
-def arc(r,a0,a1,z,n=60): return [(r*cos(a0+(a1-a0)*i/n), r*sin(a0+(a1-a0)*i/n), z) for i in range(n+1)]
+def arc(r,a0,a1,z,n=200): return [(r*cos(a0+(a1-a0)*i/n), r*sin(a0+(a1-a0)*i/n), z) for i in range(n+1)]
 
 target=Vector((0,0,1)); ortho=4.2; cam_dir=Vector((1,-1.15,.82)); ground=0
 if name=='data':
@@ -110,7 +110,7 @@ elif name=='change':
         def tilt(p): x,y,z=p; return (x, y*cos(T)-z*sin(T), y*sin(T)+z*cos(T)+1.25)
         tube([tilt(p) for p in arc(R,a0,a1,0)],.2,m)
         e=Vector(tilt((R*cos(a1),R*sin(a1),0))); d=(Vector(tilt((-sin(a1),cos(a1),0)))-Vector((0,0,1.25))).normalized()
-        bpy.ops.mesh.primitive_cone_add(radius1=.46,radius2=.04,depth=.72,vertices=96,location=e+d*.3); o=bpy.context.object
+        bpy.ops.mesh.primitive_cone_add(radius1=.46,radius2=.04,depth=.72,vertices=256,location=e+d*.3); o=bpy.context.object
         o.rotation_euler=d.to_track_quat('Z','Y').to_euler(); fin(o,m,.07)
     target=Vector((0,0,1.22)); ortho=3.9; cam_dir=Vector((.35,-1.2,.55)); ground=-.0
 elif name=='deploy':
@@ -136,13 +136,41 @@ elif name=='leaders':
     for a,m in ((200,PALE),(340,AZ),(65,WHITE),(270,PALE)):
         x,y=1.45*cos(radians(a)),1.45*sin(radians(a)); 
         person((x,y,0),m,.52)
-    tube(arc(1.45,0,2*pi,.05,120)[:-1],.045,AZ,True)
+    tube(arc(1.45,0,2*pi,.05,240)[:-1],.045,AZ,True)
     target=Vector((0,0,.85)); ortho=4.3; cam_dir=Vector((.3,-1.2,.72))
 elif name=='experts':
     person((-.2,0,0),AZ,1.35)
     spark(.72,.24,(.95,-.45,2.05),BLUE,(radians(75),0,radians(16))); spark(.32,.13,(1.3,-.5,1.1),PALE,(radians(75),0,radians(16)))
     target=Vector((.18,0,1.12)); ortho=3.7; cam_dir=Vector((.3,-1.3,.45))
 
+elif name=='access':
+    T=radians(-32)
+    def K(x,z,y=0): return (x*cos(T)-z*sin(T), y, x*sin(T)+z*cos(T)+1.3)
+    tube([K(-.95+.62*cos(2*pi*i/200),.62*sin(2*pi*i/200)) for i in range(200)],.2,AZ,True)
+    tube([K(-.32,0),K(1.55,0)],.19,BLUE); tube([K(1.4,0),K(1.4,-.52)],.16,BLUE); tube([K(.92,0),K(.92,-.42)],.16,BLUE)
+    target=Vector((.1,0,1.2)); ortho=3.7; cam_dir=Vector((.5,-1.3,.4))
+elif name=='sandbox':
+    box(2.6,2.0,.3,(0,0,.17),BLUE,.05)
+    for sx in (-1,1): box(.24,1.86,.72,(sx*1.32,0,.375),BLUE,.08)
+    for sy in (-1,1): box(2.9,.24,.75,(0,sy*1.03,.375),BLUE,.1)
+    box(.8,.8,.8,(-.62,.2,.72),AZ,.12); box(.8,.8,.8,(.32,.32,.72),WHITE,.12); box(.6,.6,.6,(.55,-.45,.62),PALE,.1); box(.72,.72,.72,(-.14,.28,1.5),AZ,.12,(0,0,radians(24)))
+    target=Vector((0,0,.82)); ortho=4.0; cam_dir=Vector((.75,-1.2,.85))
+elif name=='maturity':
+    for i,m in enumerate((WHITE,PALE,AZ,BLUE)): h=.65+i*.55; box(.58,.62,h,(-1.08+i*.72,0,h/2),m,.11)
+    spark(.44,.17,(-.45,-.1,2.45),AZ,(radians(75),0,radians(16)))
+    target=Vector((0,0,1.25)); ortho=3.7; cam_dir=Vector((.5,-1.3,.5))
+elif name=='protocol':
+    box(1.9,.18,2.5,(-.15,0,1.3),WHITE,.14)
+    for i,w in enumerate((.8,1.3,1.3,.9)): box(w,.08,.16,(-.8+w/2,-.12,2.1-i*.42),AZ if i==0 else PALE,.06)
+    c=(.62,-.5,.95)
+    tube([(c[0]+.56*cos(2*pi*i/200),c[1],c[2]+.56*sin(2*pi*i/200)) for i in range(200)],.11,BLUE,True)
+    cyl(.52,.06,c,GLASS,.02,(radians(90),0,0)); tube([(c[0]+.47,c[1],c[2]-.47),(c[0]+.98,c[1],c[2]-.98)],.15,BLUE)
+    target=Vector((.12,0,1.22)); ortho=3.8; cam_dir=Vector((.4,-1.3,.35))
+elif name=='talk':
+    person((-.45,0,0),AZ,1.25)
+    box(1.45,.34,.95,(.95,-.35,2.15),BLUE,.16); prism([(-.2,0),(.25,0),(-.25,-.42)],.24,(.55,-.35,1.72),BLUE,.04,(radians(90),0,0))
+    for i in range(3): ball(.105,(.6+i*.35,-.56,2.15),WHITE)
+    target=Vector((.3,0,1.22)); ortho=4.1; cam_dir=Vector((.25,-1.3,.4))
 
 d=cam_dir.normalized()
 cam=bpy.data.cameras.new('c'); co=bpy.data.objects.new('c',cam); sc.collection.objects.link(co); sc.camera=co
@@ -152,9 +180,9 @@ side=Vector((0,0,1)).cross(d).normalized(); up=d.cross(side)
 def area(pos,size,power,col=(1,1,1)):
     l=bpy.data.lights.new('l','AREA'); l.size=size; l.energy=power; l.color=col
     o=bpy.data.objects.new('l',l); o.location=target+pos; o.rotation_euler=(-pos).to_track_quat('-Z','Y').to_euler(); sc.collection.objects.link(o)
-area(-side*4+up*5+d*3,4,520); area(side*5+up*1.5+d*2,3,220,(.8,.9,1)); area(up*4-d*5,4,420,(.75,.87,1))
+area(-side*4+up*5+d*3,4,520); area(side*5+up*1.5+d*2,3,220,(.8,.9,1)); area(up*4-d*5,4,90 if name=='data' else 420,(.75,.87,1))
 w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=(.82,.9,1,1); w.node_tree.nodes['Background'].inputs[1].default_value=.75
-r=sc.render; r.engine='CYCLES'; sc.cycles.device='CPU'; sc.cycles.samples=spp; sc.cycles.use_denoising=True; sc.cycles.max_bounces=8
+r=sc.render; r.engine='CYCLES'; sc.cycles.device='CPU'; sc.cycles.samples=spp; sc.cycles.use_adaptive_sampling=True; sc.cycles.adaptive_threshold=.04; sc.cycles.adaptive_min_samples=16; sc.cycles.use_denoising=True; sc.cycles.max_bounces=8
 r.film_transparent=True; r.resolution_x=r.resolution_y=res; r.threads_mode='FIXED'; r.threads=2
 sc.view_settings.view_transform='Standard'
 r.image_settings.file_format='PNG'; r.image_settings.color_mode='RGBA'; r.filepath=out

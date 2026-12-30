@@ -34,7 +34,7 @@ export function HomeHero() {
   return (
     <section
       ref={sectionRef}
-      className="grain relative flex min-h-[clamp(36rem,90svh,50rem)] flex-col justify-end overflow-hidden bg-ink pt-28 pb-0 md:pt-32"
+      className="grain relative flex min-h-[clamp(36rem,94svh,56rem)] flex-col justify-end overflow-hidden bg-ink pt-28 pb-0 md:pt-32"
     >
       {/* Ambient field: two fixed washes of light and the faint twelve column
           grid the page is built on. Nothing in here reacts to the cursor. */}
@@ -120,7 +120,7 @@ export function HomeHero() {
           </h1>
 
           <motion.p
-            className="lead mt-6 max-w-xl text-white/60"
+            className="lead mt-7 max-w-xl text-white/60"
             initial={reduced ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.55, ease: EASE }}
@@ -129,7 +129,7 @@ export function HomeHero() {
           </motion.p>
 
           <motion.div
-            className="mt-8 flex flex-wrap items-center gap-3"
+            className="mt-9 flex flex-wrap items-center gap-3"
             initial={reduced ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.66, ease: EASE }}
@@ -156,7 +156,7 @@ export function HomeHero() {
 
       {/* Who already trusts the firm, on the first screen. */}
       <motion.div
-        className="shell relative mt-12 pb-9 md:mt-14 md:pb-10"
+        className="shell relative mt-14 pb-10 md:mt-18 md:pb-12"
         initial={reduced ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 0.85 }}
