@@ -92,6 +92,11 @@ export const copy = {
         "20 places, invitation only",
       ],
       cta: "See the event",
+      /* The announcement above the headline. It says the event's name and
+         when, because a pill that only says "upcoming event" gives a reader
+         nothing to decide on. */
+      pillLabel: "Upcoming",
+      pillText: "The Human Signal, \u00c8ze, March 2027",
       href: "https://www.htp42.rekonnekt.co/",
       imageAlt:
         "The village of Èze above the Mediterranean, looking out over Saint Jean Cap Ferrat",

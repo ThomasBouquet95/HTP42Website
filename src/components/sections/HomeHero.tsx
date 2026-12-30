@@ -140,6 +140,32 @@ export function HomeHero() {
             <LogoField compact className="h-auto w-full" taps={taps} />
           </motion.div>
 
+          {/* The one thing on the page with a date on it, so it opens the
+              page rather than waiting at the foot of it. A link down to the
+              band itself, not off the site: the decision to go to the event's
+              own site is made there, with the photograph and the detail. */}
+          <motion.div
+            initial={reduced ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.08, ease: EASE }}
+            className="mb-7"
+          >
+            <a
+              href="#event"
+              className="group inline-flex max-w-full items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] py-1.5 pr-3 pl-1.5 text-sm text-white/75 backdrop-blur-sm transition-colors duration-500 hover:border-white/35 hover:bg-white/10 hover:text-white"
+            >
+              <span className="eyebrow shrink-0 rounded-full bg-azure px-2.5 py-1.5 text-ink">
+                {copy.home.event.pillLabel}
+              </span>
+              <span className="truncate">{copy.home.event.pillText}</span>
+              <ArrowDown
+                className="size-3.5 shrink-0 text-white/50 transition-transform duration-500 group-hover:translate-y-0.5 group-hover:text-white"
+                strokeWidth={2}
+                aria-hidden="true"
+              />
+            </a>
+          </motion.div>
+
           <h1 className="text-display-lg leading-[1.03] text-white lg:text-display-xl">
             <RevealLines
               delay={0.14}
