@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/Button";
@@ -73,7 +74,7 @@ export function HomeHero() {
               headline as a watermark. A shallow band, centred: it introduces
               the headline and leaves the first screen to it. */}
           <motion.div
-            className="mx-auto mb-2 w-full max-w-[19.5rem] sm:mx-0 sm:mb-9 sm:max-w-[25rem] lg:hidden"
+            className="mx-auto mb-2 w-full max-w-[17rem] sm:mx-0 sm:mb-9 sm:max-w-[25rem] lg:hidden"
             initial={reduced ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1, ease: EASE }}
@@ -92,22 +93,41 @@ export function HomeHero() {
             transition={{ duration: 0.8, delay: 0.08, ease: EASE }}
             className="mb-4 sm:mb-6"
           >
+            {/* An invitation rather than an announcement: the place, the name
+                and the dates, on one small card. */}
             <a
               href="#event"
-              className="group inline-flex max-w-full items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] py-1.5 pr-3 pl-1.5 text-sm max-sm:pl-3.5 max-sm:text-xs text-white/75 backdrop-blur-sm transition-colors duration-500 hover:border-white/35 hover:bg-white/10 hover:text-white"
+              className="group inline-flex w-full max-w-[27rem] items-center gap-3.5 rounded-2xl bg-white/[0.07] p-2 pr-3 ring-1 ring-white/12 backdrop-blur-md transition-[background-color,box-shadow] duration-500 ring-inset hover:bg-white/[0.12] hover:ring-white/30"
             >
-              {/* On a phone the label would push the event's own name out of
-                  the pill, so there it is a dot. */}
-              <span className="size-2 shrink-0 rounded-full bg-azure sm:hidden" aria-hidden="true" />
-              <span className="eyebrow shrink-0 rounded-full bg-azure px-2.5 py-1.5 text-ink max-sm:sr-only">
-                {copy.home.event.pillLabel}
+              <span className="relative size-13 shrink-0 overflow-hidden rounded-xl sm:size-15">
+                <Image
+                  src="/events/the-human-signal-eze.jpg"
+                  alt=""
+                  fill
+                  sizes="128px"
+                  className="object-cover object-[38%_60%] transition-transform duration-700 [transition-timing-function:var(--ease-out-expo)] group-hover:scale-110"
+                />
               </span>
-              <span className="truncate">{copy.home.event.pillText}</span>
-              <ArrowDown
-                className="size-3.5 shrink-0 text-white/50 transition-transform duration-500 group-hover:translate-y-0.5 group-hover:text-white"
-                strokeWidth={2}
-                aria-hidden="true"
-              />
+              <span className="min-w-0 flex-1">
+                <span className="flex items-center gap-2">
+                  <span className="truncate text-base leading-tight font-semibold tracking-[-0.016em] text-white">
+                    {copy.home.event.inviteTitle}
+                  </span>
+                  <span className="shrink-0 rounded-full bg-azure px-2 py-1 text-[0.6875rem] leading-none font-semibold text-ink max-sm:sr-only">
+                    {copy.home.event.inviteLabel}
+                  </span>
+                </span>
+                <span className="mt-1 block truncate text-xs leading-tight text-white/70 max-sm:text-[0.8125rem]">
+                  {copy.home.event.inviteDetail}
+                </span>
+              </span>
+              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-white text-ink transition-colors duration-500 group-hover:bg-azure max-[22rem]:hidden">
+                <ArrowDown
+                  className="size-4 transition-transform duration-500 group-hover:translate-y-0.5"
+                  strokeWidth={2}
+                  aria-hidden="true"
+                />
+              </span>
             </a>
           </motion.div>
 
