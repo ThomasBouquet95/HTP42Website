@@ -16,7 +16,7 @@ import { copy } from "@/content/copy";
  */
 export function TheNetwork() {
   return (
-    <section id="network" className="section bg-paper">
+    <section id="network" className="section">
       <div className="shell">
         <SectionHeader
           index="03"

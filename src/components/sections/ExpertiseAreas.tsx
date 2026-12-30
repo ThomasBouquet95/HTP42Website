@@ -1,4 +1,5 @@
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import { Orb, ORB_COLOURS } from "@/components/ui/Orb";
 import { Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { expertiseAreas } from "@/content/expertise";
 import { copy } from "@/content/copy";
@@ -21,7 +22,7 @@ import { copy } from "@/content/copy";
  */
 export function ExpertiseAreas() {
   return (
-    <section id="expertise" className="section bg-paper">
+    <section id="expertise" className="section">
       <div className="shell">
         <SectionHeader
           index="02"
@@ -31,19 +32,30 @@ export function ExpertiseAreas() {
         />
 
         <Stagger className="no-scrollbar mt-14 grid grid-cols-1 gap-4 max-sm:-mx-5 max-sm:flex max-sm:scroll-px-5 max-sm:snap-x max-sm:snap-mandatory max-sm:gap-3 max-sm:overflow-x-auto max-sm:px-5 max-sm:pb-3 sm:grid-cols-2 md:mt-16 xl:grid-cols-4 xl:grid-rows-[auto_auto_auto_1fr] xl:gap-y-0">
-          {expertiseAreas.map((area) => (
+          {expertiseAreas.map((area, i) => (
               <StaggerItem
                 key={area.slug}
                 className="max-sm:w-[82%] max-sm:shrink-0 max-sm:snap-start xl:row-span-4 xl:grid xl:grid-rows-subgrid"
               >
                 <div
-                  className="group relative flex h-full flex-col p-6 md:p-7 rounded-xl border border-ink/10 bg-paper shadow-[0_1px_2px_rgba(10,15,28,0.04)] transition-all duration-500 hover:border-ink/20 hover:shadow-[0_8px_28px_-12px_rgba(10,15,28,0.18)]  xl:row-span-4 xl:grid xl:grid-rows-subgrid"
+                  className="group relative flex h-full flex-col p-6 md:p-7 card card-lift  xl:row-span-4 xl:grid xl:grid-rows-subgrid"
                 >
-                  {/* 1. number */}
-                  <span className="eyebrow tnum text-ink-200">{area.index}</span>
+                  {/* 1. the mark, and the index beside it. One row, so the
+                      four cards keep the same number of subgrid tracks they
+                      had before the mark existed. */}
+                  <div className="flex items-start justify-between gap-4">
+                    <Orb
+                      {...ORB_COLOURS[i % ORB_COLOURS.length]}
+                      delay={i * 1.4}
+                      className="w-11 shrink-0 transition-transform duration-700 group-hover:scale-[1.07] md:w-12"
+                    />
+                    <span className="eyebrow tnum text-ink-200">
+                      {area.index}
+                    </span>
+                  </div>
 
                   {/* 2. name */}
-                  <h3 className="mt-7 text-xl font-semibold leading-[1.15] tracking-[-0.024em] text-ink transition-colors duration-500 group-hover:text-brand md:text-2xl xl:text-xl">
+                  <h3 className="mt-6 text-xl font-semibold leading-[1.15] tracking-[-0.024em] text-ink transition-colors duration-500 group-hover:text-brand md:text-2xl xl:text-xl">
                     {area.name}
                   </h3>
 

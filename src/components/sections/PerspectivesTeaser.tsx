@@ -18,7 +18,7 @@ function requestLink(title: string) {
 
 export function PerspectivesTeaser() {
   return (
-    <section id="perspectives" className="section bg-paper">
+    <section id="perspectives" className="section">
       <div className="shell">
         <SectionHeader
           index="05"
@@ -32,7 +32,7 @@ export function PerspectivesTeaser() {
             <StaggerItem key={piece.slug}>
               <a
                 href={requestLink(piece.title)}
-                className="group flex h-full flex-col p-7 md:p-8 rounded-xl border border-ink/10 bg-paper shadow-[0_1px_2px_rgba(10,15,28,0.04)] transition-all duration-500 hover:border-ink/20 hover:shadow-[0_8px_28px_-12px_rgba(10,15,28,0.18)]"
+                className="group flex h-full flex-col p-7 md:p-8 card card-lift"
               >
                 <div className="flex items-baseline justify-between gap-4">
                   <span className="eyebrow text-brand">{piece.category}</span>

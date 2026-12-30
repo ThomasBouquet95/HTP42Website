@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import OsbChatbot from "@/components/OsbChatbot";
 import styles from "./osb.module.css";
 
 /**
@@ -368,6 +369,11 @@ export default function OpenStudyBuilderPage() {
           </Link>
         </div>
       </section>
+
+      {/* The assistant, last on the page: it floats over everything once its
+          script has loaded, so where it sits in the markup only decides when
+          it loads, not where it appears. */}
+      <OsbChatbot />
     </div>
   );
 }

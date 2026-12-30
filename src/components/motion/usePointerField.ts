@@ -31,12 +31,18 @@ export type TapState = { x: number; y: number; n: number };
  *
  * It attaches nothing at all on touch devices and under reduced motion: there
  * is no hover there to respond to, and the listener would only cost battery.
+ *
+ * `trackMove` turns the cursor following off while leaving taps working. The
+ * home hero asked for that: a light that chases the cursor across the first
+ * thing a visitor sees is movement they did not ask for, and it competes with
+ * the headline. A click is different. It is deliberate, so it still answers.
  */
 export function usePointerField<
   T extends HTMLElement,
   S extends HTMLElement = HTMLDivElement,
 >(
   enabled = true,
+  trackMove = true,
 ): {
   ref: RefObject<T | null>;
   styleRef: RefObject<S | null>;
@@ -55,7 +61,9 @@ export function usePointerField<
     // The light that follows the cursor needs a cursor. A tap does not, so the
     // click listener below is attached either way: this check only gates the
     // move tracking.
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const fine =
+      trackMove &&
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
     let frame = 0;
     let x = 0;
@@ -125,7 +133,7 @@ export function usePointerField<
       el.removeEventListener("pointerleave", onLeave);
       window.removeEventListener("blur", onLeave);
     };
-  }, [enabled]);
+  }, [enabled, trackMove]);
 
   return { ref, styleRef, pointer, taps };
 }

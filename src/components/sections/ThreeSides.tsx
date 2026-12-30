@@ -35,7 +35,7 @@ export function ThreeSides() {
             <StaggerItem
               key={audience.index}
               as="article"
-              className="group grid p-6 md:p-7 max-sm:w-[84%] max-sm:shrink-0 max-sm:snap-start rounded-xl border border-ink/10 bg-paper shadow-[0_1px_2px_rgba(10,15,28,0.04)] transition-all duration-500 hover:border-ink/20 hover:shadow-[0_8px_28px_-12px_rgba(10,15,28,0.18)]  lg:row-span-5 lg:grid-rows-subgrid"
+              className="group grid p-6 md:p-7 max-sm:w-[84%] max-sm:shrink-0 max-sm:snap-start card card-lift  lg:row-span-5 lg:grid-rows-subgrid"
             >
               <div className="flex items-baseline justify-between gap-4">
                 <span className="eyebrow tnum text-ink-300">

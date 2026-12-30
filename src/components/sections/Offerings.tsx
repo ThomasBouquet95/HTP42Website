@@ -18,7 +18,7 @@ import { copy } from "@/content/copy";
  */
 export function Offerings() {
   return (
-    <section id="offerings" className="section bg-paper-2">
+    <section id="offerings" className="section">
       <div className="shell">
         <SectionHeader
           index="01"
@@ -44,7 +44,7 @@ export function Offerings() {
               <StaggerItem
                 key={offering.slug}
                 as="article"
-                className="grid px-7 pt-7 pb-8 max-sm:w-[88%] max-sm:shrink-0 max-sm:snap-start md:px-10 md:pt-9 md:pb-10 rounded-xl border border-ink/10 bg-paper shadow-[0_1px_2px_rgba(10,15,28,0.04)] transition-all duration-500 hover:border-ink/20 hover:shadow-[0_8px_28px_-12px_rgba(10,15,28,0.18)] lg:row-span-7 lg:grid-rows-subgrid"
+                className="grid px-7 pt-7 pb-8 max-sm:w-[88%] max-sm:shrink-0 max-sm:snap-start md:px-10 md:pt-9 md:pb-10 card card-lift lg:row-span-7 lg:grid-rows-subgrid"
               >
                 {/* 1. number, on its own rule */}
                 <div className="flex items-center gap-5">

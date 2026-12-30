@@ -19,6 +19,14 @@
   --color-ink-300: #626a7e;
   --color-ink-200: #9aa1b2;
 
+  /* ---- Rules ---------------------------------------------------------
+   * Every hairline on the site is this colour. It is named rather than
+   * written as ink/10 at each call site because the page is now framed by a
+   * continuous lattice of them, and a lattice only reads as one object if
+   * every line in it is the same weight and the same value. */
+  --color-line: #e4e1db;
+  --color-line-strong: #d6d2cb;
+
   /* ---- Accent: one blue, used sparingly ------------------------------ */
   --color-brand: #1450c8;
   --color-brand-dark: #0e3c9b;
@@ -63,11 +71,19 @@
   --text-figure: clamp(2rem, 1.4rem + 1.6vw, 2.75rem);
   --text-figure-lg: clamp(2.5rem, 1.6rem + 2.4vw, 3.75rem);
 
-  /* Display, for headlines */
-  --text-display-sm: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
-  --text-display: clamp(2.25rem, 1.35rem + 3.6vw, 4.25rem);
-  --text-display-lg: clamp(2.5rem, 1.15rem + 4.9vw, 4.9rem);
-  --text-display-xl: clamp(2.85rem, 1rem + 6vw, 5.75rem);
+  /* Display, for headlines.
+   *
+   * The ladder used to top out at 5.75rem, 92px at 1440. Measured against the
+   * sites this is meant to sit beside, that is enormous: ElevenLabs sets its
+   * homepage h1 at 44px, Attio at 64px. Ninety two pixels does not read as
+   * confident, it reads as a brochure cover, and it forces four word lines
+   * that then need the lead parked somewhere else. Everything comes down a
+   * step. The hero keeps the most, because it is the one true statement on
+   * the site; section heads lose the most, because there are eight of them. */
+  --text-display-sm: clamp(1.65rem, 1.15rem + 1.7vw, 2.35rem);
+  --text-display: clamp(2.1rem, 1.3rem + 2.8vw, 3.5rem);
+  --text-display-lg: clamp(2.4rem, 1.2rem + 4vw, 4.1rem);
+  --text-display-xl: clamp(2.7rem, 1.1rem + 5vw, 4.6rem);
 
   /* ---- Motion -------------------------------------------------------- */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -249,17 +265,112 @@
    Surface + ornament
    ========================================================================== */
 
+/* The card surface.
+ *
+ * A card used to be a 1px ink/10 border and a flat shadow, which at this
+ * scale reads as a box drawn around some text. The surface here is the one
+ * both ElevenLabs and Attio use, and it is worth saying why it works: the
+ * edge is a half pixel ring in the shadow rather than a border, so it does
+ * not take part in layout and never doubles up where two cards meet; and the
+ * shadow underneath it is two stops, one tight and one wide, so the card
+ * looks like it is resting on the page rather than floating over it.
+ *
+ * White on warm paper, not paper on paper. The fill is what makes it a
+ * surface; the ring only draws its edge.
+ */
+@utility card {
+  background-color: #ffffff;
+  border-radius: 0.875rem;
+  box-shadow:
+    0 0 0 0.5px color-mix(in oklab, var(--color-ink) 14%, transparent),
+    0 1px 1px color-mix(in oklab, var(--color-ink) 4%, transparent),
+    0 4px 10px -6px color-mix(in oklab, var(--color-ink) 10%, transparent);
+  transition:
+    box-shadow 500ms var(--ease-out-expo),
+    transform 500ms var(--ease-out-expo);
+}
+
+/* Lift on hover. Separate from `card` so a card that is not interactive does
+   not advertise that it is. */
+@utility card-lift {
+  &:hover {
+    box-shadow:
+      0 0 0 0.5px color-mix(in oklab, var(--color-ink) 20%, transparent),
+      0 2px 3px color-mix(in oklab, var(--color-ink) 5%, transparent),
+      0 16px 32px -14px color-mix(in oklab, var(--color-ink) 22%, transparent);
+    transform: translateY(-2px);
+  }
+}
+
+/* A tinted recess for a group of cards to sit in, the way ElevenLabs frames
+   a cluster of white panels. Slightly darker than the page, no edge of its
+   own: the cards inside provide all the edges the eye needs. */
+@utility well {
+  background-color: var(--color-paper-2);
+  border-radius: 1.25rem;
+}
+
 /* Hairline rules that read as grid, not as borders */
 @utility rule {
   border-top-width: 1px;
   border-top-style: solid;
-  border-color: color-mix(in oklab, var(--color-ink) 12%, transparent);
+  border-color: var(--color-line);
 }
 
 @utility rule-on-dark {
   border-top-width: 1px;
   border-top-style: solid;
   border-color: color-mix(in oklab, white 14%, transparent);
+}
+
+/* The sphere drawn by components/ui/Orb.tsx. The layers are here rather than
+   inline because four stacked gradients in a style attribute is unreadable,
+   and because the keyframes have to live in a stylesheet anyway. */
+@utility orb {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background:
+    radial-gradient(
+      circle at 26% 20%,
+      color-mix(in oklab, var(--orb-from) 85%, white) 0%,
+      var(--orb-from) 24%,
+      var(--orb-to) 78%
+    );
+  box-shadow:
+    inset -6px -8px 18px -8px color-mix(in oklab, var(--orb-to) 80%, black),
+    inset 4px 5px 14px -6px color-mix(in oklab, var(--orb-from) 60%, white),
+    0 6px 16px -8px color-mix(in oklab, var(--orb-to) 60%, transparent);
+  animation: orb-drift 14s var(--ease-in-out-quint) infinite;
+
+  /* The catchlight. Separate from the body so it can move on its own. */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      circle at 30% 24%,
+      rgba(255, 255, 255, 0.55) 0%,
+      rgba(255, 255, 255, 0.12) 18%,
+      transparent 42%
+    );
+    animation: inherit;
+    animation-direction: alternate;
+  }
+}
+
+@keyframes orb-drift {
+  0%,
+  100% {
+    background-position: 0% 0%;
+    filter: saturate(1);
+  }
+  50% {
+    background-position: 14% 10%;
+    filter: saturate(1.1);
+  }
 }
 
 /* Very fine paper grain — adds tactility without noise */

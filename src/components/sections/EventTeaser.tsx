@@ -21,7 +21,7 @@ export function EventTeaser() {
   const event = copy.home.event;
 
   return (
-    <section id="event" className="section-sm bg-paper-2">
+    <section id="event" className="section-sm">
       <div className="shell">
         <div className="grid grid-cols-1 items-center gap-10 md:gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-20">
           <Reveal>

@@ -10,12 +10,20 @@ import { clients } from "@/content/site";
  * The track renders the set twice and translates by half its width, which
  * keeps the loop seamless without measuring anything. It holds still for
  * anyone who has asked for reduced motion.
+ *
+ * Each name sits in its own cell, divided by a hairline, so the band reads as
+ * part of the page's lattice rather than as a line of floating words. Attio
+ * sets its customer logos in a static bordered grid; this is that, still
+ * moving, which keeps nine names in a row that only has space for six.
  */
 export function ClientStrip({ onDark = false }: { onDark?: boolean }) {
   const run = (
     <ul className="flex shrink-0 items-center" aria-hidden="true">
       {clients.map((client) => (
-        <li key={client.name} className="px-7 md:px-10">
+        <li
+          key={client.name}
+          className="flex h-20 w-[14rem] shrink-0 items-center justify-center border-l border-line px-8 md:h-24 md:w-[16rem]"
+        >
           {client.logo ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -24,13 +32,13 @@ export function ClientStrip({ onDark = false }: { onDark?: boolean }) {
               className={`h-6 w-auto object-contain md:h-8 ${
                 onDark
                   ? "opacity-60 brightness-0 invert"
-                  : "opacity-55 grayscale"
+                  : "opacity-70 grayscale"
               }`}
             />
           ) : (
             <span
               className={`block whitespace-nowrap text-lg leading-none font-medium tracking-[-0.018em] md:text-xl ${
-                onDark ? "text-white/60" : "text-ink-300"
+                onDark ? "text-white/60" : "text-ink-400"
               }`}
             >
               {client.name}
@@ -43,7 +51,7 @@ export function ClientStrip({ onDark = false }: { onDark?: boolean }) {
 
   return (
     <div
-      className={`border-y ${onDark ? "border-white/12" : "border-ink/10"}`}
+      className={`border-y ${onDark ? "border-white/12" : "border-line"}`}
     >
       {/* A readable list for assistive technology, since the track is duplicated. */}
       <h4 className="sr-only">Clients we work with</h4>
@@ -53,7 +61,7 @@ export function ClientStrip({ onDark = false }: { onDark?: boolean }) {
         ))}
       </ul>
 
-      <div className="marquee-mask overflow-hidden py-7 md:py-9">
+      <div className="marquee-mask overflow-hidden">
         <div
           className="marquee-track"
           style={{ ["--marquee-duration" as string]: "46s" }}

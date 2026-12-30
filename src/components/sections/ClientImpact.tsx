@@ -58,7 +58,7 @@ export function ClientImpact() {
     );
 
   return (
-    <section id="impact" className="section bg-paper-2">
+    <section id="impact" className="section">
       <div className="shell">
         <SectionHeader
           index="04"
@@ -197,7 +197,7 @@ function Detail({ study }: { study: CaseStudy }) {
       {/* What it moved */}
       <dl className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         {study.metrics.map((m) => (
-          <div key={m.label} className="rounded-xl border border-ink/10 bg-paper px-6 py-6">
+          <div key={m.label} className="card px-6 py-6">
             <dt className="sr-only">{m.label}</dt>
             <dd>
               <span className="block text-figure leading-none tracking-[-0.03em] text-brand">

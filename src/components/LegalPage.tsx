@@ -43,7 +43,7 @@ export function LegalPage({
         ]}
       />
 
-      <section className="section bg-paper">
+      <section className="section">
         <div className="shell">
           <div className="max-w-3xl">
             {sections.map((section, i) => (

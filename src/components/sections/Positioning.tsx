@@ -13,7 +13,7 @@ export function Positioning() {
   return (
     <section
       aria-labelledby="the-firm-heading"
-      className="section relative bg-paper pb-0"
+      className="section relative pb-0"
     >
       <div className="shell">
         <h2 id="the-firm-heading" className="sr-only">
@@ -29,14 +29,22 @@ export function Positioning() {
             </p>
           </Reveal>
 
+          {/* Two paragraphs of three hundred words used to sit here as a
+              pair of unlabelled columns, which is the hardest thing on a page
+              to start reading: nothing tells you what either one is for until
+              you are a sentence into it. Each gets a rule and a label now, so
+              the block can be scanned before it is read. */}
           <Reveal delay={0.1}>
-            <div className="mt-11 grid max-w-4xl grid-cols-1 gap-x-12 gap-y-6 md:grid-cols-2">
-              <p className="body-copy">
-                {copy.home.positioning.whoWeBring}
-              </p>
-              <p className="body-copy">
-                {copy.home.positioning.howItWorks}
-              </p>
+            <div className="mt-12 grid max-w-5xl grid-cols-1 gap-x-14 gap-y-10 md:mt-14 md:grid-cols-2">
+              {[
+                ["Who we bring", copy.home.positioning.whoWeBring],
+                ["How it works", copy.home.positioning.howItWorks],
+              ].map(([label, text]) => (
+                <div key={label} className="rule pt-5">
+                  <h3 className="eyebrow mb-4 text-ink-300">{label}</h3>
+                  <p className="body-copy">{text}</p>
+                </div>
+              ))}
             </div>
           </Reveal>
 

@@ -27,6 +27,10 @@ const SECTIONS = nav
 /** True of a nav item that leaves the page rather than scrolling it. */
 const isPage = (href: string) => !href.startsWith("/#");
 
+/** Routes whose body is dark all the way down. The bar stays dark on these;
+ *  everywhere else it turns to paper once the dark hero has scrolled past. */
+const DARK_ROUTES = ["/openstudybuilder"];
+
 export function Header() {
   const pathname = usePathname();
   const onePager = pathname === "/";
@@ -60,8 +64,20 @@ export function Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  // Transparent over the dark hero; frosted paper once the page moves.
-  const light = scrolled;
+  // Transparent over the dark hero, then frosted once the page moves: paper
+  // over a light body, ink over a dark one.
+  //
+  // A permanently dark bar over a paper page is the single thing that made
+  // this site look like a template. Both of the sites it is meant to sit
+  // beside have a white header, and for a good reason: the bar should be the
+  // quietest thing on the screen, and a band of near black across the top of
+  // a warm white page is the loudest.
+  const onDarkPage = DARK_ROUTES.some(
+    (r) => pathname === r || pathname.startsWith(`${r}/`),
+  );
+  const frosted = scrolled;
+  const light = frosted && !onDarkPage;
+  const onDark = !light;
 
   return (
     <>
@@ -74,14 +90,16 @@ export function Header() {
 
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-700 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] ${
-          light
-            ? "border-b border-white/10 bg-ink/70 backdrop-blur-xl backdrop-saturate-150"
-            : "border-b border-transparent bg-transparent"
+          !frosted
+            ? "border-b border-transparent bg-transparent"
+            : light
+              ? "border-b border-line bg-paper/92 backdrop-blur-xl backdrop-saturate-150"
+              : "border-b border-white/10 bg-ink/70 backdrop-blur-xl backdrop-saturate-150"
         }`}
       >
         <div className="shell">
           <div className="flex h-16 items-center justify-between md:h-20">
-            <Logo onDark />
+            <Logo onDark={onDark} />
 
             <nav
               aria-label="Primary"
@@ -100,7 +118,13 @@ export function Header() {
                     href={item.href}
                     aria-current={here ? (isPage(item.href) ? "page" : "location") : undefined}
                     className={`link-nav text-sm font-medium tracking-[-0.008em] transition-colors duration-400 ${
-                      here ? "text-azure" : "text-white/70 hover:text-white"
+                      here
+                        ? onDark
+                          ? "text-azure"
+                          : "text-brand"
+                        : onDark
+                          ? "text-white/70 hover:text-white"
+                          : "text-ink-400 hover:text-ink"
                     }`}
                   >
                     {item.label}
@@ -116,7 +140,11 @@ export function Header() {
                    1024 row. Between lg and xl the row is the navigation on its
                    own, where Contact is one of the items anyway; the button is
                    back at xl, and below lg it sits beside the menu button. */
-                className="hidden h-10 items-center rounded-full bg-white px-5 text-xs font-medium tracking-[-0.008em] text-ink transition-all duration-500 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] hover:bg-azure hover:text-white sm:inline-flex lg:hidden xl:inline-flex"
+                className={`hidden h-10 items-center rounded-full px-5 text-xs font-medium tracking-[-0.008em] transition-all duration-500 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] sm:inline-flex lg:hidden xl:inline-flex ${
+                  onDark
+                    ? "bg-white text-ink hover:bg-azure hover:text-white"
+                    : "bg-ink text-white hover:bg-brand"
+                }`}
               >
                 {copy.ui.startConversation}
               </Link>
@@ -126,7 +154,11 @@ export function Header() {
                 onClick={() => setOpen(true)}
                 aria-label="Open menu"
                 aria-expanded={open}
-                className="inline-flex size-10 items-center justify-center rounded-full text-white transition-colors duration-400 hover:bg-white/10 lg:hidden"
+                className={`inline-flex size-10 items-center justify-center rounded-full transition-colors duration-400 lg:hidden ${
+                  onDark
+                    ? "text-white hover:bg-white/10"
+                    : "text-ink hover:bg-ink/[0.06]"
+                }`}
               >
                 <Menu className="size-5" strokeWidth={1.75} />
               </button>

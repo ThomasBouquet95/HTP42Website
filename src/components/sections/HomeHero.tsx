@@ -14,28 +14,19 @@ import { useReducedMotionSafe } from "@/components/motion/useReducedMotionSafe";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-/** Centres a layer on the cursor. Written once because the light and the grid
- * window have to sit on exactly the same point. */
-const GLOW_AT =
-  "translate3d(var(--pointer-x, 0px), var(--pointer-y, 0px), 0) translate(-50%, -50%)";
-
-const REVEAL_MASK =
-  "radial-gradient(closest-side, #000 0%, rgba(0,0,0,0.4) 48%, transparent 74%)";
-
 
 export function HomeHero() {
   const reduced = useReducedMotionSafe();
   const { scrollY } = useScroll();
 
-  // The cursor drives two things: the light and grid below, through CSS custom
-  // properties, and the constellation itself, which reads the ref inside its
-  // own animation frame. Neither route re-renders this component.
-  const {
-    ref: sectionRef,
-    styleRef: ambientRef,
-    pointer,
-    taps,
-  } = usePointerField<HTMLElement>(!reduced);
+  // Clicks only. The hero used to carry a light that followed the cursor and
+  // a constellation that leaned towards it; both are gone, so nothing here
+  // moves because the mouse moved. A click still puts someone on the field,
+  // because that is movement a visitor asked for.
+  const { ref: sectionRef, taps } = usePointerField<HTMLElement>(
+    !reduced,
+    false,
+  );
 
   // A slow lift on the graphic only — the type stays put so it never blurs.
   const fieldY = useTransform(scrollY, [0, 700], [0, -70]);
@@ -46,62 +37,15 @@ export function HomeHero() {
       ref={sectionRef}
       className="grain relative flex min-h-[clamp(38rem,92svh,58rem)] flex-col justify-end overflow-hidden bg-ink pt-28 pb-0 md:pt-32"
     >
-      {/* Ambient field. overflow-clip because the cursor layers inside are
-          deliberately larger than the hero and get moved past its edges, and
-          must not extend the section's scroll box. */}
+      {/* Ambient field: two fixed washes of light and the faint twelve column
+          grid the page is built on. Nothing in here reacts to the cursor. */}
       <div
-        ref={ambientRef}
         className="pointer-events-none absolute inset-0 overflow-clip"
         aria-hidden="true"
       >
         <div className="absolute inset-0 bg-[radial-gradient(115%_75%_at_78%_0%,rgba(46,127,219,0.26),transparent_58%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(85%_55%_at_-8%_100%,rgba(20,80,200,0.16),transparent_55%)]" />
         <div className="absolute inset-0 bg-[repeating-linear-gradient(to_right,rgba(255,255,255,0.035)_0_1px,transparent_1px_8.3333%)]" />
-
-        {/* Under the cursor: a light, and the structure it falls on. The grid
-            is the same 12 columns already in the layer above, drawn brighter
-            and crossed with rules, so the pointer looks like it is uncovering
-            the page's own construction rather than painting on top of it.
-
-            Both layers are a fixed size moved by transform, rather than a
-            gradient whose position changes. A moving gradient repaints the
-            full width of the hero on every frame; a moving layer is handed to
-            the compositor and costs nothing per frame. That difference is the
-            whole reason this is three nested elements rather than one. */}
-        <div
-          className="absolute top-0 left-0 size-[38rem] transition-opacity duration-500 ease-out"
-          style={{
-            opacity: "var(--pointer-on, 0)",
-            transform: GLOW_AT,
-            willChange: "transform",
-            background:
-              "radial-gradient(closest-side, rgba(30,145,249,0.30), transparent 72%)",
-          }}
-        />
-        <div
-          className="absolute top-0 left-0 size-[27rem] transition-opacity duration-500 ease-out"
-          style={{
-            opacity: "var(--pointer-on, 0)",
-            transform: GLOW_AT,
-            willChange: "transform",
-            maskImage: REVEAL_MASK,
-            WebkitMaskImage: REVEAL_MASK,
-          }}
-        >
-          {/* The rules themselves. Their origin is pushed back to the hero's
-              own, so they stay locked to the page grid while the window over
-              them moves — and the column pitch is the hero's width over
-              twelve, matching the faint grid in the layer above exactly. */}
-          <div
-            className="absolute inset-0"
-            style={{
-              backgroundImage:
-                "repeating-linear-gradient(to right, rgba(255,255,255,0.20) 0 1px, transparent 1px calc(var(--pointer-w, 100vw) / 12)), repeating-linear-gradient(to bottom, rgba(255,255,255,0.14) 0 1px, transparent 1px 7.5rem)",
-              backgroundPosition:
-                "calc(13.5rem - var(--pointer-x, 0px)) calc(13.5rem - var(--pointer-y, 0px))",
-            }}
-          />
-        </div>
       </div>
 
       {/* The mark, with the network joining it. One fluid width from lg up
@@ -120,7 +64,7 @@ export function HomeHero() {
         <motion.div
           style={reduced ? undefined : { y: fieldY, opacity: fieldOpacity }}
         >
-          <LogoField className="h-auto w-full" pointer={pointer} taps={taps} />
+          <LogoField className="h-auto w-full" taps={taps} />
         </motion.div>
       </div>
 

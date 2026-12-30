@@ -1,5 +1,6 @@
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { Lattice } from "@/components/ui/Lattice";
 
 /**
  * The public site's chrome. It sits in a route group so the editor under
@@ -14,6 +15,7 @@ export default function SiteLayout({
 }) {
   return (
     <>
+      <Lattice />
       <Header />
       <main id="main">{children}</main>
       <Footer />
