@@ -210,7 +210,7 @@ export default function OpenStudyBuilderPage() {
                     width={1000}
                     height={1000}
                     quality={92}
-                    sizes="120px"
+                    sizes="64px"
                     className={styles.tileArt}
                   />
                   <span className={styles.tileLabel}>{label}</span>
