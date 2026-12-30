@@ -95,11 +95,6 @@ export const copy = {
         "20 places, invitation only",
       ],
       cta: "See the event",
-      /* The announcement above the headline. It says the event's name and
-         when, because "upcoming event" alone gives a reader nothing to decide on. */
-      inviteLabel: "Upcoming",
-      inviteTitle: "The Human Signal",
-      inviteDetail: "\u00c8ze, 18 to 21 March 2027",
       href: "https://www.htp42.rekonnekt.co/",
       imageAlt:
         "The village of Èze above the Mediterranean, looking out over Saint Jean Cap Ferrat",

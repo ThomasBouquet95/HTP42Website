@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { ClientStrip } from "@/components/ui/ClientStrip";
+import { HeroLoop } from "@/components/ui/HeroLoop";
 import { LogoField } from "@/components/ui/LogoField";
 import { usePointerField } from "@/components/motion/usePointerField";
 import { RevealLines } from "@/components/motion/Reveal";
@@ -43,7 +43,10 @@ export function HomeHero() {
         className="pointer-events-none absolute inset-0 overflow-clip"
         aria-hidden="true"
       >
-        <div className="absolute inset-0 bg-[radial-gradient(115%_75%_at_78%_0%,rgba(46,127,219,0.26),transparent_58%)]" />
+        <div className="absolute inset-0 max-sm:hidden bg-[radial-gradient(115%_75%_at_78%_0%,rgba(46,127,219,0.26),transparent_58%)]" />
+        {/* On a phone the light sits behind the graphic and is gone by the top
+            edge, so the page and the status bar above it are one colour. */}
+        <div className="absolute inset-x-0 top-0 h-[26rem] bg-[radial-gradient(75%_46%_at_50%_46%,rgba(46,127,219,0.34),transparent_100%)] sm:hidden" />
         <div className="absolute inset-0 bg-[radial-gradient(85%_55%_at_-8%_100%,rgba(20,80,200,0.16),transparent_55%)]" />
         <div className="absolute inset-0 max-sm:hidden bg-[repeating-linear-gradient(to_right,rgba(255,255,255,0.035)_0_1px,transparent_1px_8.3333%)]" />
       </div>
@@ -70,68 +73,15 @@ export function HomeHero() {
 
       <div className="shell relative w-full">
         <div className="max-w-4xl">
-          {/* Below lg the network leads the page instead of sitting behind the
-              headline as a watermark. A shallow band, edge to edge on a phone:
-              it introduces the headline and leaves the first screen to it. */}
+          {/* Below lg the graphic leads the page, edge to edge on a phone. */}
           <motion.div
-            className="mb-3 max-sm:-mx-5 sm:mb-9 sm:max-w-[30rem] lg:hidden"
+            className="mb-5 max-sm:-mx-5 sm:mb-9 sm:max-w-[34rem] lg:hidden"
             initial={reduced ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1, ease: EASE }}
             aria-hidden="true"
           >
-            <LogoField
-              compact
-              className="h-auto w-full overflow-visible"
-              taps={taps} />
-          </motion.div>
-
-          {/* The one thing on the page with a date on it, so it opens the
-              page rather than waiting at the foot of it. A link down to the
-              band itself, not off the site: the decision to go to the event's
-              own site is made there, with the photograph and the detail. */}
-          <motion.div
-            initial={reduced ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.08, ease: EASE }}
-            className="mb-4 sm:mb-6"
-          >
-            {/* An invitation rather than an announcement: the place, the name
-                and the dates, on one small card. */}
-            <a
-              href="#event"
-              className="group inline-flex max-w-full items-center gap-2.5 rounded-xl bg-white/[0.07] p-1.5 pr-2.5 ring-1 ring-white/12 backdrop-blur-md transition-[background-color,box-shadow] duration-500 ring-inset hover:bg-white/[0.12] hover:ring-white/30"
-            >
-              <span className="relative size-9 shrink-0 overflow-hidden rounded-lg">
-                <Image
-                  src="/events/the-human-signal-eze.jpg"
-                  alt=""
-                  fill
-                  sizes="80px"
-                  className="object-cover object-[38%_60%] transition-transform duration-700 [transition-timing-function:var(--ease-out-expo)] group-hover:scale-110"
-                />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="flex items-center gap-2">
-                  <span className="truncate text-xs leading-tight font-semibold tracking-[-0.016em] text-white">
-                    {copy.home.event.inviteTitle}
-                  </span>
-                  <span className="shrink-0 rounded-full bg-azure px-1.5 py-[0.1875rem] text-[0.625rem] leading-none font-semibold text-ink max-sm:sr-only">
-                    {copy.home.event.inviteLabel}
-                  </span>
-                </span>
-                <span className="mt-0.5 block truncate text-eyebrow leading-tight text-white/70">
-                  {copy.home.event.inviteDetail}
-                </span>
-              </span>
-              <span className="ml-1.5 grid size-6 shrink-0 place-items-center rounded-full bg-white text-ink transition-colors duration-500 group-hover:bg-azure">
-                <ArrowDown
-                  className="size-3.5 transition-transform duration-500 group-hover:translate-y-0.5"
-                  strokeWidth={2}
-                  aria-hidden="true"
-                />
-              </span>
-            </a>
+            <HeroLoop className="h-auto w-full" />
           </motion.div>
 
           <h1 className="text-display-lg leading-[1.03] text-white max-sm:text-[clamp(1.9rem,10.3vw,3.25rem)] lg:text-display-xl">

@@ -41,11 +41,9 @@ import { useReducedMotionSafe } from "@/components/motion/useReducedMotionSafe";
  */
 
 /**
- * Two layouts, because a phone is not a small desktop. Wide puts the mark
- * large and off to the right with the headline beside it, and has to keep the
- * whole network out of the headline column. Narrow sits above the headline
- * with the full width of the screen to itself, so it spreads sideways, and it
- * carries fewer people at a size where each can be read.
+ * Drawn from lg up only, large and off to the right with the headline beside
+ * it, so the whole network has to stay out of the headline column. Phones and
+ * tablets get a rendered loop instead (see HeroLoop).
  */
 type Spec = {
   w: number;
@@ -54,15 +52,13 @@ type Spec = {
   cy: number;
   /** How much bigger than its own 100 × 55.48 artboard the mark is drawn. */
   scale: number;
-  /** Which anchors carry a person, how far out, and on what cycle. `at` puts
-   * someone at an exact place instead, for a field too shallow for `reach`. */
+  /** Which anchors carry a person, how far out, and on what cycle. */
   ring: {
     anchor: number;
     reach: number;
     period: number;
     phase: number;
     size: number;
-    at?: [number, number];
   }[];
   /** Ring neighbours joined to each other. */
   peers: [number, number][];
@@ -96,7 +92,6 @@ const ANCHOR_PTS: [number, number][] = [
   [79.62, 44.35], // under the small loop
   [37.65, 54.26], // under the large loop, inboard
   [20.72, 54.17], // under the large loop
-  [0.03, 26.83], // far left
 ];
 
 function build(spec: Spec) {
@@ -118,8 +113,8 @@ function build(spec: Spec) {
       ...b,
       ax: a.x,
       ay: a.y,
-      x: b.at?.[0] ?? a.x + (dx / len) * b.reach,
-      y: b.at?.[1] ?? a.y + (dy / len) * b.reach,
+      x: a.x + (dx / len) * b.reach,
+      y: a.y + (dy / len) * b.reach,
     };
   });
   // Faint fixed dots behind everything. Not people and not links: the sense
@@ -175,40 +170,6 @@ const WIDE = build({
     { via: 3, x: 443, y: 120, size: 0.56 },
     { via: 6, x: 330, y: 322, size: 0.55 },
     { via: 8, x: 120, y: 352, size: 0.6 },
-  ],
-});
-
-/**
- * The phone. A shallow band as wide as the screen, drawn at about one unit to
- * the pixel: the mark in the middle, three people out to each side, and two
- * smaller ones at the very edges so the network reads as running on past them.
- * Everyone is placed by hand, because pushing them out evenly from the mark
- * would need a field as tall as it is wide.
- *
- * One period for all, two seconds apart and taking turns by side. With so few,
- * periods of their own would now and then empty a whole side.
- */
-const NARROW = build({
-  w: 390,
-  h: 158,
-  cx: 195,
-  cy: 79,
-  scale: 1.32,
-  r: 16.5,
-  guard: 8,
-  dust: 18,
-  ring: [
-    { anchor: 9, at: [50, 82], reach: 0, period: 12, phase: 0, size: 1.0 },
-    { anchor: 0, at: [104, 27], reach: 0, period: 12, phase: 10, size: 0.92 },
-    { anchor: 3, at: [296, 26], reach: 0, period: 12, phase: 6, size: 0.96 },
-    { anchor: 4, at: [344, 80], reach: 0, period: 12, phase: 2, size: 1.0 },
-    { anchor: 5, at: [288, 132], reach: 0, period: 12, phase: 8, size: 0.92 },
-    { anchor: 8, at: [98, 132], reach: 0, period: 12, phase: 4, size: 0.96 },
-  ],
-  peers: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0]],
-  satellites: [
-    { via: 0, x: 15, y: 40, size: 0.6 },
-    { via: 3, x: 376, y: 126, size: 0.6 },
   ],
 });
 
@@ -346,24 +307,18 @@ function place(L: Layout, x: number, y: number, out: { x: number; y: number }) {
 
 export function LogoField({
   className = "",
-  compact = false,
   pointer,
   taps,
 }: {
   className?: string;
-  /** The phone layout: fewer people, larger, all the way round a smaller
-   * mark. See NARROW. */
-  compact?: boolean;
   pointer?: React.RefObject<PointerState>;
   taps?: React.RefObject<TapState>;
 }) {
   const reduced = useReducedMotionSafe();
-  const L = compact ? NARROW : WIDE;
+  const L = WIDE;
   const svgRef = useRef<SVGSVGElement>(null);
-  /* The hero renders this twice, one for phones and one from lg up, and the
-   * one that is not in use is display:none. Shared ids would mean the visible
-   * copy painting with a gradient that lives inside a hidden subtree, which
-   * paints as nothing at all. So every id is per instance. */
+  /* Ids are per instance, so a second copy on a page could never paint with a
+   * gradient that lives inside a hidden one. */
   const uid = useId().replace(/:/g, "");
   const id = (name: string) => `lf-${name}-${uid}`;
 
@@ -392,13 +347,13 @@ export function LogoField({
     let running = true;
     const start = performance.now();
 
-    // The wide layout's network is display:none below lg, where the phone
-    // layout takes over. The loop has to know, or it would spend every frame
-    // animating elements nobody can see.
+    // The network is display:none below lg, where HeroLoop takes over. The loop
+    // has to know, or it would spend every frame animating elements nobody can
+    // see.
     const wide = window.matchMedia("(min-width: 64rem)");
-    let peopled = compact || wide.matches;
+    let peopled = wide.matches;
     const onWidth = (e: MediaQueryListEvent) => {
-      peopled = compact || e.matches;
+      peopled = e.matches;
     };
     wide.addEventListener("change", onWidth);
 
@@ -837,7 +792,7 @@ export function LogoField({
       </defs>
 
       {/* The sense that this is a detail of something larger. */}
-      <g className={compact ? "" : "hidden lg:block"}>
+      <g className="hidden lg:block">
         {L.dust.map((d, i) => (
           <circle
             key={i}
@@ -867,7 +822,7 @@ export function LogoField({
           the headline, and the mark alone reads as a watermark where a network
           of opaque discs would read as a collision. */}
       <g
-        className={compact ? "" : "hidden lg:block"}
+        className="hidden lg:block"
         fill="none"
         strokeLinecap="round"
       >
@@ -925,7 +880,7 @@ export function LogoField({
       </g>
 
       {/* Signals, and the bloom where each one lands. */}
-      <g className={compact ? "" : "hidden lg:block"}>
+      <g className="hidden lg:block">
         {L.ring.map((b, i) => (
           <g key={`sg${i}`}>
             <circle
@@ -1010,7 +965,7 @@ export function LogoField({
       </motion.g>
 
       {/* The people. */}
-      <g className={compact ? "" : "hidden lg:block"}>
+      <g className="hidden lg:block">
         {L.satellites.map((s, i) => (
           <g
             key={`sat${i}`}
