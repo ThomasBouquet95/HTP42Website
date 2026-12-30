@@ -43,7 +43,7 @@ export function ExpertiseAreas() {
                   <span className="eyebrow tnum text-ink-200">{area.index}</span>
 
                   {/* 2. name */}
-                  <h3 className="mt-7 font-serif text-xl font-normal leading-[1.12] tracking-[-0.012em] text-ink transition-colors duration-500 group-hover:text-brand md:text-2xl xl:text-xl">
+                  <h3 className="mt-7 text-xl font-semibold leading-[1.15] tracking-[-0.024em] text-ink transition-colors duration-500 group-hover:text-brand md:text-2xl xl:text-xl">
                     {area.name}
                   </h3>
 

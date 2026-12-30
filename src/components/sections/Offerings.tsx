@@ -55,7 +55,7 @@ export function Offerings() {
                 </div>
 
                 {/* 2. name */}
-                <h3 className="mt-7 text-2xl leading-[1.08] tracking-[-0.034em] text-ink md:text-3xl">
+                <h3 className="mt-7 text-2xl font-semibold leading-[1.1] tracking-[-0.028em] text-ink md:text-3xl">
                   {offering.name}
                 </h3>
 

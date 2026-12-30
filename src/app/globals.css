@@ -28,9 +28,8 @@
 
 
   /* ---- Type ---------------------------------------------------------- */
-  /* The serif leads. It sets every headline and card title, and its own
-     italic is the accent inside them, so a headline is one voice rather than
-     a sans sentence with a second typeface on the end. */
+  /* The sans leads, at every size. The serif is kept for the italic accent
+     inside a headline and nothing else. */
   --font-serif: var(--font-source-serif), ui-serif, Georgia, "Times New Roman",
     serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
@@ -111,16 +110,15 @@
     color: var(--color-paper);
   }
 
-  /* Headlines are the serif, at its own regular weight. The tracking and
-     leading that suited a tight grotesque are wrong for it: -0.028em closes
-     a serif up until it looks damaged, and 1.02 puts its descenders into the
-     line below. */
+  /* Headlines are the sans, at the display end of its optical size axis.
+     font-optical-sizing is auto by default, so a 68px headline is already
+     drawn with the tighter cut; the tracking below is on top of that. */
   h1,
   h2 {
-    font-family: var(--font-serif);
-    font-weight: 400;
-    letter-spacing: -0.014em;
-    line-height: 1.06;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: -0.028em;
+    line-height: 1.05;
     text-wrap: balance;
   }
 
@@ -213,12 +211,15 @@
   line-height: 1;
 }
 
-/* The italic of the headline's own family, not a second typeface. */
+/* The one place the serif appears: an italic note inside a sans headline.
+   It is set a touch larger because a serif italic at the same size reads
+   smaller than the grotesque beside it. */
 @utility accent-italic {
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 400;
-  letter-spacing: 0;
+  font-size: 1.06em;
+  letter-spacing: -0.005em;
 }
 
 @utility lead {

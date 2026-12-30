@@ -24,7 +24,7 @@ export function Positioning() {
 
         <div className="pt-9 lg:pt-12">
           <Reveal>
-            <p className="max-w-[34ch] font-serif text-display-sm leading-[1.14] tracking-[-0.014em] text-ink">
+            <p className="max-w-[34ch] text-display-sm font-semibold leading-[1.1] tracking-[-0.028em] text-ink">
               <Accent text={copy.home.positioning.statement} />
             </p>
           </Reveal>

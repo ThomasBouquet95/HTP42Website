@@ -1,6 +1,5 @@
 import { Check } from "lucide-react";
 import { Stagger, StaggerItem } from "@/components/motion/Reveal";
-import { audienceDiagrams } from "@/components/ui/AreaDiagram";
 import { audiences } from "@/content/audiences";
 
 /**
@@ -32,9 +31,7 @@ export function ThreeSides() {
       className="no-scrollbar max-sm:-mx-5 max-sm:snap-x max-sm:snap-mandatory max-sm:overflow-x-auto max-sm:px-5 max-sm:pb-3 max-sm:focus-visible:outline-2 max-sm:focus-visible:outline-offset-4 max-sm:focus-visible:outline-brand"
     >
       <Stagger className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-ink/10 bg-ink/10 max-sm:flex max-sm:gap-3 max-sm:overflow-visible max-sm:rounded-none max-sm:border-0 max-sm:bg-transparent lg:grid-cols-3 lg:grid-rows-[auto_auto_auto_auto_1fr] lg:gap-y-0">
-        {audiences.map((audience) => {
-          const Diagram = audienceDiagrams[audience.icon];
-          return (
+        {audiences.map((audience) => (
             <StaggerItem
               key={audience.index}
               as="article"
@@ -47,9 +44,7 @@ export function ThreeSides() {
                 <span className="eyebrow text-brand">For {audience.who}</span>
               </div>
 
-              <Diagram className="mt-6 h-14 w-[4.75rem] md:h-16 md:w-[5.5rem]" />
-
-              <h4 className="mt-6 max-w-[22ch] text-lg leading-tight tracking-[-0.024em] text-ink transition-colors duration-500 group-hover:text-brand md:text-lg">
+              <h4 className="mt-7 max-w-[22ch] text-lg leading-tight tracking-[-0.024em] text-ink transition-colors duration-500 group-hover:text-brand md:text-lg">
                 {audience.label}
               </h4>
 
@@ -76,8 +71,7 @@ export function ThreeSides() {
                 </ul>
               </div>
             </StaggerItem>
-          );
-        })}
+        ))}
       </Stagger>
     </div>
   );

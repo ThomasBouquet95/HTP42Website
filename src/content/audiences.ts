@@ -6,7 +6,6 @@ export type Audience = {
   problem: string;
   /** What HTP42 changes for them. */
   gains: string[];
-  icon: "clients" | "leaders" | "experts";
 };
 
 /**
@@ -19,7 +18,6 @@ export const audiences: Audience[] = [
   {
     index: "01",
     who: "Clients",
-    icon: "clients",
     label: "Pharma, biotech and clinical technology teams",
     problem:
       "You need highly specific expertise. Large consultancies are often costly and broad, hiring is slow and constrained by headcount, and managing independents creates additional contracting and administrative overhead.",
@@ -33,7 +31,6 @@ export const audiences: Audience[] = [
   {
     index: "02",
     who: "Senior leaders",
-    icon: "leaders",
     label: "Partners who bring opportunities and reputation",
     problem:
       "You know who to trust beyond a CV. HTP42 gives you the structure to bring those people into engagements without the burden of administration, contracting or payment management.",
@@ -47,7 +44,6 @@ export const audiences: Audience[] = [
   {
     index: "03",
     who: "Experts",
-    icon: "experts",
     label: "Specialists who would rather deliver than sell",
     problem:
       "You want to apply your expertise, not spend your time on business development. HTP42 brings relevant opportunities, a strong peer network and the support needed to deliver effectively.",

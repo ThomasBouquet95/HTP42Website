@@ -6,15 +6,13 @@ import "./globals.css";
 /**
  * Two faces, and the wordmark.
  *
- * Source Serif 4 leads: it is cut to work at display and at text sizes, so it
- * can carry both a 68px headline and a 28px card title, which a single weight
- * display serif cannot. Inter does everything else, and is easier to read at
- * the 15 and 17px sizes where most of the site's words actually are than the
- * tighter Inter Tight it replaces.
+ * Inter leads, carried across every size by its optical size axis, which is
+ * the whole of what a separate "display" cut would give us.
  *
- * JetBrains Mono is gone. It set the section numbers and every eyebrow, which
- * put a code face on a consulting site and was the fourth family loading on a
- * page that needed two.
+ * Source Serif 4 stays for one job: the italic accent inside a headline. That
+ * pairing, a neutral grotesque with a serif italic for the editorial note, is
+ * the one the reference sites use, and it is why the accent is a change of
+ * voice rather than a change of colour.
  */
 const sourceSerif = Source_Serif_4({
   subsets: ["latin"],
@@ -27,6 +25,11 @@ const inter = Inter({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-inter",
+  /* The optical size axis is what "Inter Display" is: at headline sizes the
+     browser picks a cut with tighter spacing and smaller apertures, and at
+     reading sizes it picks the open one. One file, both jobs, and nothing
+     extra to download. */
+  axes: ["opsz"],
 });
 
 /** The brand wordmark face, used only in the logo lockups. */
