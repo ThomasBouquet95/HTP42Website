@@ -46,7 +46,7 @@ export function HomeHero() {
         <div className="absolute inset-0 max-sm:hidden bg-[radial-gradient(115%_75%_at_78%_0%,rgba(46,127,219,0.26),transparent_58%)]" />
         {/* On a phone the light sits behind the graphic and is gone by the top
             edge, so the page and the status bar above it are one colour. */}
-        <div className="absolute inset-x-0 top-0 h-[26rem] bg-[radial-gradient(75%_46%_at_50%_46%,rgba(46,127,219,0.34),transparent_100%)] sm:hidden" />
+        <div className="absolute inset-x-0 top-0 h-[26rem] bg-[radial-gradient(50%_36%_at_50%_37%,rgba(46,127,219,0.36),transparent_100%)] sm:hidden" />
         <div className="absolute inset-0 bg-[radial-gradient(85%_55%_at_-8%_100%,rgba(20,80,200,0.16),transparent_55%)]" />
         <div className="absolute inset-0 max-sm:hidden bg-[repeating-linear-gradient(to_right,rgba(255,255,255,0.035)_0_1px,transparent_1px_8.3333%)]" />
       </div>
@@ -73,9 +73,10 @@ export function HomeHero() {
 
       <div className="shell relative w-full">
         <div className="max-w-4xl">
-          {/* Below lg the graphic leads the page, edge to edge on a phone. */}
+          {/* Below lg the graphic leads the page. On a phone it is centred with a
+              quiet margin either side, where the light behind it fades out. */}
           <motion.div
-            className="mb-5 max-sm:-mx-5 sm:mb-9 sm:max-w-[34rem] lg:hidden"
+            className="mb-6 max-sm:mx-auto max-sm:mt-2 max-sm:w-[86%] sm:mb-9 sm:max-w-[34rem] lg:hidden"
             initial={reduced ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1, ease: EASE }}
